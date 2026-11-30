@@ -142,7 +142,8 @@ const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer: fine)").matches;
 const projects=P.projects||[],skills=P.skills||[];
 const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
-const sem=j=>j.semester?" · "+esc(j.semester):"";
+const colTxt=pr.semester?"College ("+pr.semester+")":"College";
+const place=j=>esc(String(j.place||"").replace(/\bCollege\b/,colTxt));
 $("#brand").textContent=pr.shortName||"";$("#avail").textContent=pr.availability||"";
 const nm=$("#name");nm.setAttribute("aria-label",pr.shortName||"");
 nm.innerHTML=(pr.shortName||"").split(" ").map(w=>`<span class="ln" aria-hidden="true">${[...w].map(c=>`<span class="ch">${esc(c)}</span>`).join("")}</span>`).join("");
@@ -170,19 +171,19 @@ if(fine&&!reduce){document.querySelectorAll(".card").forEach(c=>{c.addEventListe
  const spot=$("#spot");addEventListener("pointermove",e=>{spot.style.left=e.clientX+"px";spot.style.top=e.clientY+"px"},{passive:true})}
 $("#sk").innerHTML=skills.map(c=>`<div class="glass sg"><h3>${esc(c.category)}</h3><p>${esc(c.description||"")}</p><ul class="chips">${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`).join("");
 $("#stack").innerHTML=(P.journey||[]).map((j,i)=>`<article class="glass stk ${esc(j.status)}" style="top:calc(90px + ${i*14}px)"><div class="when"><i></i>${j.status==="done"?"Completed":j.status==="now"?"Now":"Next"}<br><span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0">${esc(j.period)}</span></div>
- <div><h3>${esc(j.title)}</h3><p>${esc(j.place)}${sem(j)}</p><p>${esc(j.text||"")}</p><ul class="chips">${(j.tags||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
+ <div><h3>${esc(j.title)}</h3><p>${place(j)}</p><p>${esc(j.text||"")}</p><ul class="chips">${(j.tags||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
 $("#certs").innerHTML=(P.certifications||[]).map(c=>`<a class="glass" href="${esc(c.url)}"${ext(c.url)}><b>${esc(c.title)}</b><span>${esc(c.issuer)} · ${esc(c.year)}</span></a>`).join("");
 $("#aboutTxt").innerHTML=(pr.about||[]).map(p=>`<p>${esc(p)}</p>`).join("");
 $("#ints").innerHTML=(pr.interests||[]).map(i=>`<div class="glass"><b>${esc(i.title)}</b><span>${esc(i.text)}</span></div>`).join("");
 $("#social").innerHTML=(pr.social||[]).map((s,i)=>`<a class="btn mag${i?" g":""}" href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
 })();
 </script>
-<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../bento/index.html" title="Bento">1</a><a href="../road/index.html" title="Open Road">2</a><a href="../swiss/index.html" title="Swiss">3</a><a href="../galaxy/index.html" title="Galaxy">4</a><a href="../neural/index.html" title="Neural Playground">5</a><a href="../cockpit/index.html" title="Moto Cockpit">6</a><a href="../aurora/index.html" aria-current="page" title="Aurora">7</a><a href="../tracker/index.html" title="Experiment Tracker">8</a></span><span class="pp-name">Aurora</span></nav>
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../aurora/index.html" aria-current="page" title="Aurora">1</a><a href="../cinema/index.html" title="Cinema">2</a><a href="../particles/index.html" title="Particles 3D">3</a><a href="../desk/index.html" title="Desk">4</a><a href="../split/index.html" title="Field Notes">5</a></span><span class="pp-name">Aurora</span></nav>
 <style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
 .pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
 .pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
 .pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
 .pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
-@media (max-width:560px){.pp-name{display:none}.pp-switch{gap:6px;padding-left:10px}.pp-nums a{width:25px;height:25px}}</style>
+@media (max-width:560px){.pp-name{display:none}}</style>
 </body>
 </html>

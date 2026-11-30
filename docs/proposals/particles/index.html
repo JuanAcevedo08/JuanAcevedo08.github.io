@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Juan Acevedo Particles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 3D particle cloud lives behind the page and morphs into a new shape for each section (planet, galaxy, neural layers, helix, ring). Content rides in glass panels on the left. */
+:root{
+  --night:#04070f; --glass:rgba(10,16,30,.62); --edge:rgba(140,200,255,.16); --fg:#eaf2ff; --muted:#93a3bd;
+  --cyan:#6ee7f9; --amber:#ffb86b; --pink:#ff7ab6;
+  --display:"Syncopate","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--fg);font:16px/1.65 var(--body)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.fallback{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 70% 40%,#163057,var(--night) 60%)}
+.in{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:12px;flex-wrap:wrap}
+nav.top b{font:700 13px var(--display);letter-spacing:.2em}
+nav.top div{display:flex;gap:20px;flex-wrap:wrap} nav.top a{text-decoration:none;color:var(--muted);font-size:14px} nav.top a:hover{color:var(--cyan)}
+.dots{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots a{display:block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted);transition:all .3s}
+.dots a.on{background:var(--cyan);border-color:var(--cyan);transform:scale(1.3)}
+.scene{min-height:100vh;display:flex;align-items:center;padding-block:80px}
+.panel{max-width:560px;padding:34px;border-radius:26px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.k{font:700 11px var(--display);letter-spacing:.28em;color:var(--cyan);text-transform:uppercase}
+h1{font:700 clamp(34px,5.2vw,64px)/1.02 var(--display);letter-spacing:.02em;margin:18px 0 18px;text-transform:uppercase}
+h1 span{color:var(--amber)}
+h2{font:700 clamp(24px,3.2vw,38px)/1.08 var(--display);margin:12px 0 18px;text-transform:uppercase;letter-spacing:.02em}
+.tag{font-size:clamp(19px,2vw,23px);font-weight:600;margin:0 0 10px}
+.muted{color:var(--muted)}
+.edu{font-weight:600;font-size:14px;color:var(--amber);margin:12px 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-weight:600;font-size:14.5px;padding:12px 20px;border-radius:99px;text-decoration:none;background:var(--cyan);color:#02131a;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--cyan)}
+.btn.o{background:transparent;color:var(--fg);border:1px solid var(--edge)}
+.ints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ints div{padding:12px 14px;border-radius:14px;border:1px solid var(--edge)}
+.ints b{display:block;font-size:14px;color:var(--amber)} .ints span{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chips li{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--edge)}
+.chips li.learning{border-style:dashed;color:var(--cyan)}
+.sg{margin-bottom:16px} .sg h3{font-size:14px;margin:0 0 6px;font-weight:600}
+/* project switcher */
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.ptabs button{font:500 13px var(--body);color:var(--fg);background:transparent;border:1px solid var(--edge);border-radius:99px;padding:6px 12px;cursor:pointer}
+.ptabs button[aria-selected="true"]{background:var(--fg);color:var(--night)}
+.proj h3{font-size:24px;margin:4px 0 8px;line-height:1.2}
+.proj .m{font:700 46px/1 var(--display);color:var(--amber);margin:6px 0 2px}
+.proj .ml{font-size:13px;color:var(--muted);margin-bottom:10px}
+.proj ul.h{padding-left:18px;color:var(--muted);margin:0 0 12px}
+.proj .go{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.tl{display:grid;gap:14px}
+.tl div{display:grid;grid-template-columns:14px 1fr;gap:12px}
+.tl div::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--muted)}
+.tl .done::before{background:var(--cyan)} .tl .now::before{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.tl b{display:block;font-size:15px} .tl span{font-size:13.5px;color:var(--muted)}
+.certs{margin-top:18px;display:grid;gap:6px;font-size:13.5px}
+.certs a{text-decoration:none;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--edge);padding-bottom:6px}
+.certs a:hover{color:var(--cyan)} .certs span{color:var(--muted);white-space:nowrap}
+@media (max-width:700px){.dots{display:none}.ints{grid-template-columns:1fr}.panel{padding:24px}.scene{min-height:90vh}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{animation:none}}
+</style>
+</head>
+<body>
+<div class="fallback" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav class="dots" aria-label="Sections" id="dots"></nav>
+<div class="in"><nav class="top"><b id="brand"></b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#path">Path</a><a href="#contact">Contact</a></div></nav></div>
+<main>
+<section class="scene" id="hero" data-shape="0"><div class="in"><div class="panel">
+  <span class="k" id="kick"></span><h1 id="name"></h1><p class="tag" id="tag"></p><p class="muted" id="intro"></p><p class="edu" id="edu"></p>
+  <div class="btns"><a class="btn" href="#work">See projects</a><a class="btn o" href="#contact">Contact</a></div></div></div></section>
+<section class="scene" id="about" data-shape="1"><div class="in"><div class="panel"><span class="k">Galaxy · about</span><h2>The person behind the models</h2><div class="muted" id="aboutTxt"></div><div class="ints" id="ints"></div></div></div></section>
+<section class="scene" id="skills" data-shape="2"><div class="in"><div class="panel"><span class="k">Layers · skills</span><h2>Stacked like a network</h2><div id="sk"></div><p class="muted" style="font-size:13px;margin:0">Dashed = learning now.</p></div></div></section>
+<section class="scene" id="work" data-shape="3"><div class="in"><div class="panel"><span class="k">Helix · projects</span><h2>Selected work</h2><div class="ptabs" role="tablist" id="ptabs"></div><div class="proj" id="proj"></div></div></div></section>
+<section class="scene" id="path" data-shape="4"><div class="in"><div class="panel"><span class="k">Orbit · path</span><h2>Learning trajectory</h2><div class="tl" id="tl"></div><div class="certs" id="certs"></div></div></div></section>
+<section class="scene" id="contact" data-shape="0"><div class="in"><div class="panel"><span class="k">Signal · contact</span><h2>Let's talk</h2><p class="muted" id="avail"></p><div class="btns" id="social"></div></div></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../data/profile.js"></script>
+<script src="../../data/skills.js"></script>
+<script src="../../data/projects.js"></script>
+<script src="../../data/journey.js"></script>
+<script src="../../data/certifications.js"></script>
+<script>
+(function(){
+const P=window.PORTFOLIO||{},pr=P.profile||{},$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const projects=P.projects||[],skills=P.skills||[],J=P.journey||[];
+const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
+const colTxt=pr.semester?"College ("+pr.semester+")":"College";
+const place=j=>esc(String(j.place||"").replace(/\bCollege\b/,colTxt));
+$("#brand").textContent=(pr.shortName||"").toUpperCase();
+$("#kick").textContent=[pr.level,pr.role].filter(Boolean).join(" ");
+const w=(pr.shortName||"").split(" ");$("#name").innerHTML=esc(w[0])+" <span>"+esc(w.slice(1).join(" "))+"</span>";
+$("#tag").textContent=pr.tagline||"";$("#intro").textContent=pr.intro||"";$("#edu").textContent=eduTxt;
+$("#aboutTxt").innerHTML=(pr.about||[]).map(p=>`<p>${esc(p)}</p>`).join("");
+$("#ints").innerHTML=(pr.interests||[]).map(i=>`<div><b>${esc(i.title)}</b><span>${esc(i.text)}</span></div>`).join("");
+$("#sk").innerHTML=skills.map(c=>`<div class="sg"><h3>${esc(c.category)}</h3><ul class="chips">${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`).join("");
+$("#ptabs").innerHTML=projects.map((p,i)=>`<button role="tab" type="button" aria-selected="${i===0}" data-i="${i}">${esc(p.title)}</button>`).join("");
+function showP(i){const p=projects[i],l=p.links||{};const el=$("#proj");el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade");
+ el.innerHTML=`<span class="k" style="color:var(--muted)">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${p.metric?`<div class="m">${esc(p.metric.value)}</div><div class="ml">${esc(p.metric.label)}</div>`:""}
+ <p class="muted">${esc(p.summary)}</p>${p.highlights?`<ul class="h">${p.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}<ul class="chips">${(p.stack||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ <div class="go">${l.repo?`<a class="btn" href="${esc(l.repo)}"${ext(l.repo)}>Code</a>`:""}${l.demo?`<a class="btn o" href="${esc(l.demo)}"${ext(l.demo)}>Live demo ↗</a>`:""}</div>`;
+ document.querySelectorAll("#ptabs button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.i===i))}
+if(projects.length)showP(0);
+$("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){showP(+b.dataset.i);burst=1}});
+$("#tl").innerHTML=J.map(j=>`<div class="${esc(j.status)}"><p style="margin:0"><b>${esc(j.title)}</b><span>${place(j)} · ${esc(j.period)}</span></p></div>`).join("");
+$("#certs").innerHTML=(P.certifications||[]).map(c=>`<a href="${esc(c.url)}"${ext(c.url)}><b style="font-weight:500">${esc(c.title)}</b><span>${esc(c.issuer)} ${esc(c.year.slice(0,4))}</span></a>`).join("");
+$("#avail").textContent=(pr.availability||"")+" · "+(pr.location||"");
+$("#social").innerHTML=(pr.social||[]).map((s,i)=>`<a class="btn${i?" o":""}" href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
+const scenes=[...document.querySelectorAll(".scene")];
+$("#dots").innerHTML=scenes.map(s=>`<a href="#${s.id}" aria-label="${s.id}"></a>`).join("");
+const dots=[...document.querySelectorAll("#dots a")];
+let target=0,burst=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){target=+e.target.dataset.shape;const i=scenes.indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle("on",k===i))}}),{rootMargin:"-45% 0px -45% 0px"});
+scenes.forEach(s=>io.observe(s));
+// ---- three.js particles ----
+if(!window.THREE)return;
+const N=innerWidth<700?3200:6000;
+const R=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=7;
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener("resize",size);
+const rnd=()=>Math.random()*2-1;
+function shape(k){const a=new Float32Array(N*3);for(let i=0;i<N;i++){let x,y,z;const t=i/N;
+ if(k===0){const u=Math.acos(1-2*t),v=i*2.399963;const r=2.1+(Math.random()<.12?Math.random()*.9:0);x=r*Math.sin(u)*Math.cos(v);y=r*Math.cos(u);z=r*Math.sin(u)*Math.sin(v)}
+ else if(k===1){const arm=i%3,r=Math.pow(Math.random(),.6)*3.4,th=r*1.5+arm*2.094+rnd()*.35;x=r*Math.cos(th);z=r*Math.sin(th);y=rnd()*.18*(3.5-r)/3.5}
+ else if(k===2){const L=[4,7,7,3],l=i%4,n=L[l],j=Math.floor(Math.random()*n);const cx=(l-1.5)*1.6,cy=(j-(n-1)/2)*.55;const isNode=Math.random()<.55;
+   if(isNode){x=cx+rnd()*.07;y=cy+rnd()*.07;z=rnd()*.07}else{const l2=Math.min(3,l+1),n2=L[l2],j2=Math.floor(Math.random()*n2),q=Math.random();x=cx+((l2-1.5)*1.6-cx)*q;y=cy+((j2-(n2-1)/2)*.55-cy)*q;z=0}}
+ else if(k===3){const th=t*Math.PI*10,s=i%2?1:-1;if(Math.random()<.85){x=Math.cos(th)*1.3*s;z=Math.sin(th)*1.3*s;y=(t-.5)*6}else{const q=Math.random();x=Math.cos(th)*1.3*(2*q-1);z=Math.sin(th)*1.3*(2*q-1);y=(t-.5)*6}}
+ else{const th=Math.random()*Math.PI*2,ph=Math.random()*Math.PI*2,r=2.4,rr=.35+Math.random()*.15;x=(r+rr*Math.cos(ph))*Math.cos(th);z=(r+rr*Math.cos(ph))*Math.sin(th);y=rr*Math.sin(ph)}
+ a[i*3]=x;a[i*3+1]=y;a[i*3+2]=z}return a}
+const shapes=[0,1,2,3,4].map(shape);
+const pos=new Float32Array(shapes[0]),col=new Float32Array(N*3);
+const cA=new THREE.Color("#6ee7f9"),cB=new THREE.Color("#ffb86b"),cC=new THREE.Color("#ff7ab6");
+for(let i=0;i<N;i++){const r=Math.random(),c=r<.62?cA:r<.9?cB:cC;col.set([c.r,c.g,c.b],i*3)}
+const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+const sprite=(()=>{const c=document.createElement("canvas");c.width=c.height=32;const g=c.getContext("2d");const gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"#fff");gr.addColorStop(.4,"rgba(255,255,255,.6)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})();
+const mat=new THREE.PointsMaterial({size:.06,vertexColors:true,map:sprite,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+const pts=new THREE.Points(geo,mat);scene.add(pts);
+const group=pts;let mx=0,my=0,tx=0,ty=0;
+addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+const offX=()=>innerWidth>900?2.4:0;
+let cur=0;
+function tick(t){const tgt=shapes[target];const k=reduce?1:.045;
+ for(let i=0;i<N*3;i++){pos[i]+=(tgt[i]-pos[i])*k}
+ if(burst>0){for(let i=0;i<N*3;i++)pos[i]+=rnd()*.25*burst;burst*=.8;if(burst<.02)burst=0}
+ geo.attributes.position.needsUpdate=true;
+ tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+ group.rotation.y=(reduce?0:t*.00012)+tx*1.2;group.rotation.x=(target===1?.55:target===2||target===3?0:.15)+ty*.6;
+ group.position.x+=(offX()-group.position.x)*.05;
+ R.render(scene,cam);if(!reduce)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+if(reduce){addEventListener("scroll",()=>requestAnimationFrame(tick),{passive:true})}
+document.querySelector(".fallback").style.opacity=.55;
+})();
+</script>
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../aurora/index.html" title="Aurora">1</a><a href="../cinema/index.html" title="Cinema">2</a><a href="../particles/index.html" aria-current="page" title="Particles 3D">3</a><a href="../desk/index.html" title="Desk">4</a><a href="../split/index.html" title="Field Notes">5</a></span><span class="pp-name">Particles 3D</span></nav>
+<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
+.pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
+.pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
+.pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
+@media (max-width:560px){.pp-name{display:none}}</style>
+</body>
+</html>

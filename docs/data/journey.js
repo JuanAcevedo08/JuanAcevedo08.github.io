@@ -3,7 +3,7 @@
    - type: "education", "experience" or "learning"
    - status: "done", "now" or "next"
    - place: where you learn it. "College" = your university (UNIMINUTO).
-   - semester (education only, optional): e.g. "5th semester"
+     Your semester (set once in profile.js) is shown next to every "College".
    Add a new stop by copying a { ... } block. Order = top to bottom.
    ============================================================ */
 window.PORTFOLIO = window.PORTFOLIO || {};
@@ -14,7 +14,6 @@ PORTFOLIO.journey = [
     status: "now",
     title: "Data Science & Artificial Intelligence",
     place: "College · UNIMINUTO (Corporación Universitaria Minuto de Dios)",
-    semester: "", // e.g. "5th semester"
     period: "In progress",
     text: "University studies in data science and AI.",
     tags: ["Data Science", "AI", "Statistics"]

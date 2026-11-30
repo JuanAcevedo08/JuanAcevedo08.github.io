@@ -21,7 +21,9 @@ PORTFOLIO.profile = {
   // Your university. Shown as "College" so recruiters know it is your degree.
   college: "UNIMINUTO",
   degree: "Data Science & Artificial Intelligence",
-  semester: "", // e.g. "5th semester". Leave "" to hide it.
+  // Your current semester. Shown next to every "College" on the site,
+  // e.g. "5th semester". Leave "" to hide it.
+  semester: "",
 
   location: "Colombia",
   timezone: "America/Bogota",
