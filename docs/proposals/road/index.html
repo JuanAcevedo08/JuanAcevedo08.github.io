@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Juan Acevedo Open Road</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: a road trip at dusk. Sky hero with a vanishing road, then the learning path as a highway with km markers, projects as roadside stops. */
+:root{
+  --night:#171a14; --field:#20251b; --sand:#efe3cc; --dust:#b9ab90; --sunset:#ff8a3d; --rose:#e2577a; --sky:#3a2f5c; --crop:#9cc069; --asphalt:#2a2c2b;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Instrument Sans","Segoe UI",system-ui,sans-serif; --mono:"Space Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--sand);font:16px/1.6 var(--body)}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#241d45 0%,var(--sky) 28%,#8a3f6b 52%,var(--rose) 64%,var(--sunset) 76%,#ffc37a 86%)}
+.hero svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:58%;display:block}
+.hero .in{position:relative;padding-block:28px 300px}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+nav.top b{font:800 18px var(--display)}
+nav.top div{display:flex;gap:18px;flex-wrap:wrap}
+nav.top a{text-decoration:none;opacity:.85} nav.top a:hover{opacity:1;color:#ffe2b8}
+.sun{position:absolute;left:50%;bottom:31%;width:min(300px,52vw);aspect-ratio:1;max-width:100%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#fff2c6,#ffb45a 60%,rgba(255,138,61,0) 72%)}
+.hero h1{font:800 clamp(44px,9vw,120px)/.9 var(--display);margin:70px 0 0;letter-spacing:-.035em;max-width:11ch;text-wrap:balance;text-shadow:0 2px 30px rgba(40,10,40,.35)}
+.hero .sub{font:500 clamp(18px,2.2vw,24px) var(--display);margin:18px 0 0;max-width:34ch;color:#fff1de}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tagp{background:rgba(23,26,20,.35);border:1px solid rgba(255,240,220,.3);border-radius:99px;padding:6px 12px;backdrop-filter:blur(4px)}
+.moto-rider{position:absolute;bottom:4%;left:50%;width:min(120px,22vw);transform:translateX(-50%);z-index:2}
+section{padding-block:90px}
+h2{font:800 clamp(34px,5vw,64px)/1 var(--display);margin:8px 0 18px;letter-spacing:-.03em;text-wrap:balance}
+h2 em{font-style:normal;color:var(--sunset)}
+.lead{max-width:62ch;color:var(--dust);font-size:18px}
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about p{margin:0 0 14px;max-width:62ch}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sign{background:#2e5d3a;color:#f3f6ee;border:3px solid #f3f6ee;border-radius:10px;padding:14px;box-shadow:0 0 0 3px #2e5d3a}
+.sign:nth-child(2){background:#1e4d8c;box-shadow:0 0 0 3px #1e4d8c}
+.sign:nth-child(3){background:#ffd23f;color:#1b1500;border-color:#1b1500;box-shadow:0 0 0 3px #ffd23f;transform:rotate(-1.5deg)}
+.sign:nth-child(4){background:#7a4a2a;box-shadow:0 0 0 3px #7a4a2a}
+.sign strong{display:block;font:700 17px var(--display)} .sign span{font-size:13.5px;opacity:.9}
+/* route */
+.route{background:var(--field);position:relative}
+#topo{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.route .in{position:relative}
+.road{position:relative;margin-top:40px;display:grid;gap:28px}
+.road::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:56px;background:var(--asphalt);border-radius:6px;transform:translateX(-50%)}
+.road::after{content:"";position:absolute;left:58px;top:0;bottom:0;width:4px;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,#ffd23f 0 22px,transparent 22px 44px)}
+.km{position:relative;display:grid;grid-template-columns:116px 1fr;gap:22px;align-items:start}
+.km .post{position:relative;z-index:1;justify-self:center;background:#f4f1ea;color:#1b1b1b;border-radius:6px 6px 2px 2px;padding:6px 8px;text-align:center;
+  font:700 13px var(--mono);border-top:8px solid var(--rose);min-width:70px}
+.km .post small{display:block;font-size:9px;letter-spacing:.1em;opacity:.7}
+.km.now .post{border-top-color:var(--sunset)} .km.next .post{border-top-color:var(--dust)} .km.done .post{border-top-color:var(--crop)}
+.km .card{background:rgba(23,26,20,.75);border:1px solid #3a3f33;border-radius:16px;padding:18px 20px;min-width:0}
+.km h3{font:700 22px var(--display);margin:4px 0 4px}
+.km p{margin:0;color:var(--dust)}
+.km .mono{color:var(--sunset)}
+.km.done .mono{color:var(--crop)} .km.next .mono{color:var(--dust)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
+.tags li{font:12px var(--mono);border:1px solid #4a503f;border-radius:6px;padding:2px 8px;color:var(--sand)}
+#rider{position:absolute;left:58px;top:0;width:44px;transform:translate(-50%,0) rotate(90deg);z-index:2;transition:top .12s linear}
+/* stops */
+.stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:34px}
+.stop{grid-column:span 2;background:var(--sand);color:#1f1d17;border-radius:4px;padding:22px;position:relative;min-width:0;
+  box-shadow:0 18px 40px -20px rgba(0,0,0,.6);transition:transform .25s}
+.stop:nth-child(odd){transform:rotate(-.6deg)} .stop:nth-child(even){transform:rotate(.6deg)}
+.stop:hover{transform:rotate(0) translateY(-4px)}
+.stop.feat{grid-column:span 4;background:var(--sunset);color:#24120a}
+.stop .stamp{position:absolute;top:16px;right:16px;border:2px solid currentColor;border-radius:50%;width:62px;height:62px;display:grid;place-items:center;text-align:center;
+  font:700 9px/1.1 var(--mono);opacity:.55;transform:rotate(12deg)}
+.stop h3{font:800 24px/1.1 var(--display);margin:8px 70px 10px 0;letter-spacing:-.01em}
+.stop.feat h3{font-size:34px}
+.stop p{margin:0 0 12px}
+.stop .metric{font:800 46px/1 var(--display);margin:6px 0 2px}
+.stop .metric+span{font-size:13px;display:block;margin-bottom:12px;opacity:.8}
+.stop ul.h{margin:0 0 12px;padding-left:18px}
+.stop .stk{font:12px var(--mono);opacity:.75}
+.stop .go{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.stop .go a{font-weight:600;text-decoration:none;border-bottom:2px solid currentColor}
+/* garage */
+.garage{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:30px}
+.bay{border:1px solid #3a3f33;border-radius:14px;padding:18px;background:linear-gradient(180deg,#1f231a,#191c15)}
+.bay h3{font:700 18px var(--display);margin:0 0 4px} .bay p{margin:0 0 12px;color:var(--dust);font-size:14px}
+.bay li.learning{border-style:dashed;color:var(--sunset)}
+.certs{margin-top:46px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cert{display:flex;gap:12px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:12px;border:1px solid #3a3f33}
+.cert:hover{border-color:var(--sunset)}
+.cert i{font-style:normal;font:700 11px var(--mono);background:var(--crop);color:#15200c;border-radius:6px;padding:6px 8px}
+.cert span{display:block;font-size:12.5px;color:var(--dust)}
+/* footer */
+.end{background:linear-gradient(180deg,var(--night),#0d0f0b);text-align:center;padding-block:100px 40px}
+.end h2{font-size:clamp(40px,7vw,90px)}
+.end .links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.end .links a{text-decoration:none;font-weight:600;padding:12px 20px;border-radius:99px;background:var(--sand);color:#1f1d17}
+.end .links a:hover,.end .links a:focus-visible{background:var(--sunset);outline:none}
+.end .foot{margin-top:70px;color:#6f6a5c}
+a:focus-visible{outline:2px solid var(--sunset);outline-offset:3px}
+@media (max-width:860px){.about{grid-template-columns:1fr}.stops{grid-template-columns:1fr}.stop,.stop.feat{grid-column:auto}}
+@media (max-width:560px){.km{grid-template-columns:76px 1fr;gap:12px}.road::before,.road::after,#rider{left:38px}.road::before{width:40px}.signs{grid-template-columns:1fr}.hero .in{padding-bottom:230px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stop{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 210 L120 150 L230 190 L340 110 L470 180 L600 120 L720 175 L860 100 L990 170 L1100 130 L1200 170 V400 H0Z" fill="#4a2c52" opacity=".85"/>
+    <path d="M0 250 Q200 200 380 240 T760 230 T1200 240 V400 H0Z" fill="#2c3a23"/>
+    <path d="M0 290 Q300 260 600 280 T1200 285 V400 H0Z" fill="#20251b"/>
+    <g stroke="#3d4a2c" stroke-width="2" opacity=".8"><path d="M0 330 L540 270"/><path d="M0 370 L560 272"/><path d="M1200 330 L660 270"/><path d="M1200 370 L640 272"/></g>
+    <path d="M585 268 L615 268 L780 400 L420 400Z" fill="#2a2c2b"/>
+    <path d="M600 272 L600 400" stroke="#ffd23f" stroke-width="4" stroke-dasharray="14 16"/>
+    <g transform="translate(980 228)"><rect x="0" y="16" width="44" height="30" fill="#7a3b2a"/><path d="M-4 18 L22 0 L48 18Z" fill="#5c2a1e"/><rect x="16" y="28" width="12" height="18" fill="#f2c27a"/><rect x="60" y="6" width="16" height="40" rx="8" fill="#a86a3f"/></g>
+  </svg>
+  <svg class="moto-rider" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#0f100c" stroke-width="6" stroke-linecap="round"><circle cx="24" cy="58" r="16"/><circle cx="96" cy="58" r="16"/><path d="M24 58 46 30h30l10-10h12M76 30l20 28M46 30l12 24h20"/></g><circle cx="58" cy="14" r="9" fill="#0f100c"/><path d="M52 22 62 30 70 30" stroke="#0f100c" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+  <div class="in">
+    <nav class="top"><b id="brand"></b><div><a href="#about">About</a><a href="#route">Route</a><a href="#stops">Projects</a><a href="#garage">Garage</a><a href="#contact">Contact</a></div></nav>
+    <p class="mono" style="margin-top:60px;opacity:.85" id="eyebrow"></p>
+    <h1 id="name"></h1>
+    <p class="sub" id="tagline"></p>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+
+<section id="about"><div class="in about">
+  <div><p class="mono" style="color:var(--sunset)">Mile 0 · Who's riding</p><h2>Math is the engine. <em>Data is the road.</em></h2><div id="aboutTxt"></div></div>
+  <div class="signs" id="signs"></div>
+</div></section>
+
+<section class="route" id="route"><canvas id="topo" aria-hidden="true"></canvas><div class="in">
+  <p class="mono" style="color:var(--crop)">The route so far</p><h2>Every kilometre is a <em>new model</em>.</h2>
+  <p class="lead">From pure math to deployed systems. Green posts are done, orange is where I ride today, grey is the next town.</p>
+  <div class="road" id="road"><svg id="rider" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"><circle cx="24" cy="58" r="14"/><circle cx="96" cy="58" r="14"/><path d="M24 58 46 30h30l10-10h12M76 30l20 28M46 30l12 24h20"/></g></svg></div>
+</div></section>
+
+<section id="stops"><div class="in">
+  <p class="mono" style="color:var(--sunset)">Roadside stops</p><h2>Projects I pulled over to <em>build</em>.</h2>
+  <div class="stops" id="stopList"></div>
+</div></section>
+
+<section id="garage" style="padding-top:20px"><div class="in">
+  <p class="mono" style="color:var(--crop)">The garage</p><h2>Tools in the <em>saddlebags</em>.</h2>
+  <div class="garage" id="bays"></div>
+  <div class="certs" id="certs"></div>
+</div></section>
+
+<footer class="end" id="contact"><div class="in">
+  <p class="mono" style="color:var(--sunset)">Next town</p><h2>Ride along?</h2>
+  <p class="lead" style="margin:0 auto" id="avail"></p>
+  <div class="links" id="social"></div>
+  <p class="foot mono">Proposal 4 / 5 · Open Road</p>
+</div></footer>
+<script src="../../data/profile.js"></script>
+<script src="../../data/skills.js"></script>
+<script src="../../data/projects.js"></script>
+<script src="../../data/journey.js"></script>
+<script src="../../data/certifications.js"></script>
+<script>
+(function(){
+const P=window.PORTFOLIO||{},pr=P.profile||{},$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const projects=P.projects||[],skills=P.skills||[];
+$("#brand").textContent=pr.shortName||"";
+$("#eyebrow").textContent=[pr.level,pr.role].filter(Boolean).join(" ")+" · "+(pr.location||"");
+$("#name").textContent=pr.name||"";
+$("#tagline").textContent=pr.tagline||"";
+$("#meta").innerHTML=[pr.availability,projects.length+" projects shipped",projects.filter(p=>p.links&&p.links.demo).length+" live demos"].map(t=>`<span class="tagp">${esc(t)}</span>`).join("");
+$("#aboutTxt").innerHTML=[pr.intro,...(pr.about||[])].map(p=>`<p>${esc(p)}</p>`).join("");
+$("#signs").innerHTML=(pr.interests||[]).map(i=>`<div class="sign"><strong>${esc(i.title)}</strong><span>${esc(i.text)}</span></div>`).join("");
+const J=P.journey||[];
+$("#road").insertAdjacentHTML("beforeend",J.map((j,i)=>`<div class="km ${esc(j.status)}"><div class="post"><small>KM</small>${String(i*120).padStart(3,"0")}</div>
+ <div class="card"><span class="mono">${j.status==="done"?"Passed":j.status==="now"?"Riding now":"Next town"} · ${esc(j.period)}</span><h3>${esc(j.title)}</h3><p>${esc(j.place)}. ${esc(j.text)}</p>
+ <ul class="tags">${(j.tags||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>`).join(""));
+$("#stopList").innerHTML=projects.map((p,i)=>{const l=p.links||{};return `<article class="stop${p.featured?" feat":""}">
+ <div class="stamp">STOP<br>${String(i+1).padStart(2,"0")}<br>${esc((p.category||"").split(" ")[0])}</div>
+ <span class="mono">${esc(p.category)}</span><h3>${esc(p.title)}</h3>
+ ${p.metric?`<div class="metric">${esc(p.metric.value)}</div><span>${esc(p.metric.label)}</span>`:""}
+ <p>${esc(p.summary)}</p>${p.featured&&p.highlights?`<ul class="h">${p.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
+ <div class="stk">${(p.stack||[]).map(esc).join(" / ")}</div>
+ <div class="go">${l.repo?`<a href="${esc(l.repo)}"${ext(l.repo)}>Code</a>`:""}${l.demo?`<a href="${esc(l.demo)}"${ext(l.demo)}>Live demo ↗</a>`:""}</div></article>`}).join("");
+$("#bays").innerHTML=skills.map(c=>`<div class="bay"><h3>${esc(c.category)}</h3><p>${esc(c.description||"")}</p><ul class="tags">${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`).join("");
+$("#certs").innerHTML=(P.certifications||[]).map(c=>`<a class="cert" href="${esc(c.url)}"${ext(c.url)}><i>${esc(c.year.slice(0,4))}</i><div><strong>${esc(c.title)}</strong><span>${esc(c.issuer)} · ${esc(c.kind)}</span></div></a>`).join("");
+$("#avail").textContent=(pr.availability||"")+". Based in "+(pr.location||"")+".";
+$("#social").innerHTML=(pr.social||[]).map(s=>`<a href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
+// rider follows scroll down the road
+const road=$("#road"),rider=$("#rider");
+const move=()=>{const r=road.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.55-r.top)/r.height));rider.style.top=(p*(r.height-44))+"px"};
+addEventListener("scroll",move,{passive:true});move();
+// topographic contours (marching squares on value noise)
+const cv=$("#topo"),g=cv.getContext("2d");
+function topo(){const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;const W=cv.width,H=cv.height,s=14;
+ const f=(x,y)=>Math.sin(x*.006)+Math.cos(y*.007)+.6*Math.sin((x+y)*.011)+.4*Math.cos(x*.017-y*.009);
+ g.clearRect(0,0,W,H);g.lineWidth=1;
+ for(let lvl=-2.4;lvl<2.6;lvl+=.35){g.strokeStyle=Math.abs(lvl%1.05)<.2?"rgba(156,192,105,.55)":"rgba(156,192,105,.22)";g.beginPath();
+  for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){const a=f(x,y)>lvl,b=f(x+s,y)>lvl,c=f(x+s,y+s)>lvl,d=f(x,y+s)>lvl;
+   const pts=[];if(a!==b)pts.push([x+s/2,y]);if(b!==c)pts.push([x+s,y+s/2]);if(c!==d)pts.push([x+s/2,y+s]);if(d!==a)pts.push([x,y+s/2]);
+   if(pts.length>=2){g.moveTo(...pts[0]);g.lineTo(...pts[1]);if(pts.length===4){g.moveTo(...pts[2]);g.lineTo(...pts[3])}}}
+  g.stroke()}}
+topo();addEventListener("resize",topo);
+})();
+</script>
+</body>
+</html>

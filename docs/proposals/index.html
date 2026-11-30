@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio Proposals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a contact sheet. Five numbered proposals in a responsive grid, each a screenshot plus its idea. */
+:root{--bg:#f3f4f6;--card:#fff;--fg:#111318;--muted:#5d6470;--line:#e2e5ea;--accent:#2f5bff;
+ --display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f13;--card:#161920;--fg:#eef0f4;--muted:#9aa1ad;--line:#262a33;--accent:#7b96ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f13;--card:#161920;--fg:#eef0f4;--muted:#9aa1ad;--line:#262a33;--accent:#7b96ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:1200px;margin:0 auto;padding-block:40px 60px}
+h1{font:700 clamp(30px,4vw,46px)/1.05 var(--display);margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:none}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.card div{padding:16px 18px 20px}
+.n{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card h2{font:700 22px var(--display);margin:4px 0 6px}
+.card p{margin:0;color:var(--muted)}
+.card .for{margin-top:10px;font-size:13px;color:var(--fg)}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<div class="w">
+<h1>Five portfolio directions</h1>
+<p class="lead">Each proposal uses the same real content from <code>docs/data/</code>, so adding a project still means editing one data file. Open each one, scroll it, try it on your phone, and pick the one (or the mix) you like.</p>
+<div class="grid">
+<a class="card" href="terminal/index.html"><img src="thumbs/terminal.jpg" alt="Screenshot of the Terminal proposal" loading="lazy"><div><span class="n">Proposal 1</span><h2>Terminal</h2><p>A live Linux session. Every section is the output of a command, and visitors can type commands like help, projects, open 1, moto or farm.</p><p class="for"><b>Best for:</b> Engineers and technical recruiters who like a playful, hacker feel.</p></div></a>
+<a class="card" href="paper/index.html"><img src="thumbs/paper.jpg" alt="Screenshot of the Research paper proposal" loading="lazy"><div><span class="n">Proposal 2</span><h2>Research paper</h2><p>The portfolio as an arXiv preprint: abstract, learning-curve figure, results tables, an algorithm block for the learning path, certifications as references.</p><p class="for"><b>Best for:</b> Showing off the math foundation; stands out in ML/research hiring.</p></div></a>
+<a class="card" href="bento/index.html"><img src="thumbs/bento.jpg" alt="Screenshot of the Bento proposal" loading="lazy"><div><span class="n">Proposal 3</span><h2>Bento</h2><p>A modern product-style tile board with live clock, counters, a neural-network hero, scrolling toolbox, motorcycle and farm tiles. Light and dark mode.</p><p class="for"><b>Best for:</b> A clean, current look that recruiters scan in seconds.</p></div></a>
+<a class="card" href="road/index.html"><img src="thumbs/road.jpg" alt="Screenshot of the Open Road proposal" loading="lazy"><div><span class="n">Proposal 4</span><h2>Open Road</h2><p>A road trip at dusk: sunset hero with a motorcycle on the road, the learning path as a highway with kilometre posts, projects as postcard stops, topographic fields.</p><p class="for"><b>Best for:</b> The most personal one: motorcycles, countryside and ML in one story.</p></div></a>
+<a class="card" href="swiss/index.html"><img src="thumbs/swiss.jpg" alt="Screenshot of the Swiss index proposal" loading="lazy"><div><span class="n">Proposal 5</span><h2>Swiss index</h2><p>Strict International Typographic Style: huge condensed name, one red gradient-descent curve, projects as an expandable index. Light and dark mode.</p><p class="for"><b>Best for:</b> Maximum professionalism and elegance with very little decoration.</p></div></a>
+</div></div>
+
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Juan Acevedo Index</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: International Typographic Style on a 12-column grid. Huge condensed name, one red gradient-descent curve, projects as an index. */
+:root{
+  --paper:#f7f7f5; --ink:#0e0e0e; --grey:#6c6c6a; --rule:#d6d6d2; --red:#e2231a; --red-ink:#ffffff;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif; --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f0f0f; --ink:#f2f2ee; --grey:#9a9a96; --rule:#2a2a28; --red:#ff3b2f; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f0f0f; --ink:#f2f2ee; --grey:#9a9a96; --rule:#2a2a28; --red:#ff3b2f; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);font-stretch:100%}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.g{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lbl{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+header.g{padding-block:18px;align-items:baseline;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:5;border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header .b{grid-column:span 3;font-weight:700}
+header nav{grid-column:span 6;display:flex;gap:22px;flex-wrap:wrap}
+header nav a{text-decoration:none} header nav a:hover{color:var(--red)}
+header .r{grid-column:span 3;text-align:right}
+.hero{padding-block:48px 30px}
+.hero .idx{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{grid-column:1/-1;margin:16px 0 0;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.8;letter-spacing:-.01em;
+  font-size:clamp(64px,17.5vw,250px);overflow-wrap:anywhere}
+.hero h1 span{display:block}
+.hero h1 span:last-child{color:var(--red)}
+.hero .curve{grid-column:1/8;margin-top:28px;min-width:0}
+.hero .curve svg{width:100%;height:auto;display:block}
+.hero .txt{grid-column:9/-1;margin-top:28px;align-self:end}
+.hero .tag{font-weight:700;font-stretch:85%;font-size:clamp(24px,2.6vw,34px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+.hero .intro{color:var(--grey);margin:0 0 18px;max-width:46ch}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--red-ink);padding:8px 14px;font-weight:600;font-size:14px}
+.status::before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+section{padding-block:70px;border-top:1px solid var(--ink)}
+.sh{grid-column:1/4}
+.sh h2{font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:clamp(28px,3.2vw,44px);line-height:.95;margin:6px 0 0}
+.sb{grid-column:4/-1;min-width:0}
+.about p{font-size:clamp(19px,1.8vw,24px);line-height:1.35;margin:0 0 18px;max-width:40ch;font-weight:500}
+.about p+p{font-size:17px;color:var(--grey);font-weight:400;max-width:60ch}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
+.cols div{border-top:4px solid var(--ink);padding-top:10px}
+.cols b{display:block;font-size:15px}.cols span{font-size:14px;color:var(--grey)}
+/* index */
+.list{border-top:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,1fr) 12em 9em 1.5em;gap:16px;align-items:baseline;padding:18px 0;transition:color .15s,padding .2s}
+summary::-webkit-details-marker{display:none}
+summary .t{font-weight:700;font-stretch:80%;font-size:clamp(22px,2.6vw,36px);line-height:1.05}
+summary .m{font:500 15px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+summary .x{font-size:24px;line-height:1;transition:transform .2s;text-align:right}
+summary:hover{color:var(--red);padding-left:8px}
+details[open] summary{color:var(--red)} details[open] .x{transform:rotate(45deg)}
+.det{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:0 0 26px}
+.det p{margin:0 0 10px;max-width:56ch} .det ul{margin:0;padding-left:18px;color:var(--grey)}
+.det .side{font:13px/1.7 var(--mono);color:var(--grey)}
+.det .go{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap}
+.det .go a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--red)}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.sk h3{font-size:14px;margin:0 0 4px;font-weight:700}
+.sk p{font-size:13px;color:var(--grey);margin:0 0 12px;min-height:2.6em}
+.sk ul{list-style:none;margin:0;padding:0;font-size:17px;line-height:1.65;font-weight:500}
+.sk li.learning{color:var(--grey)} .sk li.learning::after{content:" °";color:var(--red)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--ink)}
+.tl div{position:relative;padding-top:28px;min-width:0}
+.tl div::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tl .done::before{background:var(--ink)} .tl .now::before{background:var(--red);border-color:var(--red)}
+.tl b{display:block;font-size:15px;line-height:1.25;margin:6px 0 4px} .tl span{font-size:13px;color:var(--grey)}
+.certs{margin-top:50px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.certs a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.certs a:hover{color:var(--red)}
+footer{border-top:1px solid var(--ink);padding-block:60px 30px}
+footer .big{grid-column:1/-1;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(48px,11vw,160px);line-height:.85;margin:0 0 30px}
+footer .soc{grid-column:1/9;display:flex;gap:28px;flex-wrap:wrap;font-size:20px;font-weight:600}
+footer .soc a{text-decoration:none;border-bottom:3px solid var(--red)}
+footer .r{grid-column:9/-1;text-align:right;align-self:end}
+@media (max-width:980px){.sh,.sb{grid-column:1/-1}.sb{margin-top:24px}.hero .curve,.hero .txt{grid-column:1/-1}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.tl::before{display:none}.certs{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr 1fr}
+ summary{grid-template-columns:2.4em minmax(0,1fr) 1.5em}summary .c,summary .m{display:none}.det{grid-template-columns:1fr}footer .soc,footer .r{grid-column:1/-1;text-align:left}header nav{display:none}header .b{grid-column:span 6}header .r{grid-column:span 6}}
+@media (max-width:560px){.sk,.tl,.certs,.cols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary{transition:none}}
+</style>
+</head>
+<body>
+<header class="g"><span class="b" id="b"></span><nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="#contact">Contact</a></nav><span class="r lbl" id="clock"></span></header>
+<div class="g hero">
+  <div class="idx lbl"><span id="role"></span><span id="loc"></span><span>Portfolio · Index</span></div>
+  <h1 id="name"></h1>
+  <div class="curve"><svg id="gd" viewBox="0 0 700 260" role="img" aria-label="Gradient descent curve"></svg><div class="lbl" style="margin-top:6px">Fig. — gradient descent toward a minimum. Every red step is a project.</div></div>
+  <div class="txt"><p class="tag" id="tag"></p><p class="intro" id="intro"></p><span class="status" id="avail"></span></div>
+</div>
+<section id="about"><div class="g"><div class="sh"><span class="lbl">01</span><h2>About</h2></div><div class="sb about"><div id="aboutTxt"></div><div class="cols" id="ints"></div></div></div></section>
+<section id="work"><div class="g"><div class="sh"><span class="lbl">02</span><h2>Selected work</h2><p class="lbl" style="margin-top:14px" id="wcount"></p></div><div class="sb"><div class="list" id="list"></div></div></div></section>
+<section id="skills"><div class="g"><div class="sh"><span class="lbl">03</span><h2>Skills</h2><p class="lbl" style="margin-top:14px">° in training</p></div><div class="sb"><div class="sk" id="sk"></div></div></div></section>
+<section id="path"><div class="g"><div class="sh"><span class="lbl">04</span><h2>Path</h2></div><div class="sb"><div class="tl" id="tl"></div><div class="certs" id="certs"></div></div></div></section>
+<footer id="contact"><div class="g"><p class="big">Let's talk.</p><div class="soc" id="soc"></div><div class="r lbl">Proposal 5 / 5 · Swiss</div></div></footer>
+<script src="../../data/profile.js"></script>
+<script src="../../data/skills.js"></script>
+<script src="../../data/projects.js"></script>
+<script src="../../data/journey.js"></script>
+<script src="../../data/certifications.js"></script>
+<script>
+(function(){
+const P=window.PORTFOLIO||{},pr=P.profile||{},$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const projects=P.projects||[],skills=P.skills||[];
+$("#b").textContent=pr.shortName||"";
+$("#role").textContent=[pr.level,pr.role].filter(Boolean).join(" ");
+$("#loc").textContent=pr.location||"";
+const w=(pr.shortName||pr.name||"").split(" ");
+$("#name").innerHTML=w.map(x=>`<span>${esc(x)}</span>`).join("");
+$("#tag").textContent=pr.tagline||"";$("#intro").textContent=pr.intro||"";$("#avail").textContent=pr.availability||"";
+const tick=()=>{try{$("#clock").textContent=(pr.location||"")+" "+new Date().toLocaleTimeString("en-GB",{timeZone:pr.timezone||"America/Bogota",hour:"2-digit",minute:"2-digit"})}catch(e){}};tick();setInterval(tick,30000);
+$("#aboutTxt").innerHTML=(pr.about||[]).map(p=>`<p>${esc(p)}</p>`).join("");
+$("#ints").innerHTML=(pr.interests||[]).map(i=>`<div><b>${esc(i.title)}</b><span>${esc(i.text)}</span></div>`).join("");
+$("#wcount").textContent=projects.length+" projects · "+projects.filter(p=>p.links&&p.links.demo).length+" live";
+$("#list").innerHTML=projects.map((p,i)=>{const l=p.links||{};return `<details${i===0?" open":""}><summary><span class="lbl">${String(i+1).padStart(2,"0")}</span><span class="t">${esc(p.title)}</span><span class="c lbl">${esc(p.category)}</span><span class="m">${p.metric?esc(p.metric.value):"—"}</span><span class="x" aria-hidden="true">+</span></summary>
+ <div class="det"><span></span><div><p>${esc(p.summary)}</p>${p.highlights?`<ul>${p.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
+ <div class="go">${l.repo?`<a href="${esc(l.repo)}"${ext(l.repo)}>Code ↗</a>`:""}${l.demo?`<a href="${esc(l.demo)}"${ext(l.demo)}>Live demo ↗</a>`:""}</div></div>
+ <div class="side">${p.metric?`<div style="color:var(--ink);font-size:15px">${esc(p.metric.value)} — ${esc(p.metric.label)}</div>`:""}${(p.stack||[]).map(esc).join("<br>")}</div></div></details>`}).join("");
+$("#sk").innerHTML=skills.map(c=>`<div><h3>${esc(c.category)}</h3><p>${esc(c.description||"")}</p><ul>${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`).join("");
+$("#tl").innerHTML=(P.journey||[]).map(j=>`<div class="${esc(j.status)}"><span class="lbl">${esc(j.period)}</span><b>${esc(j.title)}</b><span>${esc(j.place)}</span></div>`).join("");
+$("#certs").innerHTML=(P.certifications||[]).map(c=>`<a href="${esc(c.url)}"${ext(c.url)}><span>${esc(c.title)}</span><span class="lbl">${esc(c.issuer)} ${esc(c.year.slice(0,4))}</span></a>`).join("");
+$("#soc").innerHTML=(pr.social||[]).map(s=>`<a href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
+// gradient descent SVG
+const svg=$("#gd"),W=700,H=260,f=x=>.5*Math.pow(x-.62,2)*4+.08*Math.sin(x*14)*(1-x)+.12;
+const X=x=>20+x*(W-40),Y=v=>H-20-v*(H-50);
+let d="";for(let i=0;i<=200;i++){const x=i/200;d+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(f(x)).toFixed(1)}
+let steps=[],x=.04;const n=Math.max(projects.length,3)+3;
+for(let i=0;i<n;i++){steps.push(x);const gr=(f(x+.001)-f(x-.001))/.002;x=x-.045*gr;}
+const pts=steps.map(s=>[X(s),Y(f(s))]);
+svg.innerHTML=`<line x1="20" y1="${H-20}" x2="${W-20}" y2="${H-20}" stroke="var(--rule)" stroke-width="1"/>
+<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 5" id="poly"/>
+${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?9:5}" fill="var(--red)" class="st" style="opacity:0;transition:opacity .3s ${i*.18}s"/>`).join("")}
+<text x="${pts[pts.length-1][0]+14}" y="${pts[pts.length-1][1]-12}" font-family="DM Mono, monospace" font-size="13" fill="var(--ink)">θ* — ${esc(pr.role||"")}</text>`;
+requestAnimationFrame(()=>svg.querySelectorAll(".st").forEach(c=>c.style.opacity=1));
+})();
+</script>
+</body>
+</html>

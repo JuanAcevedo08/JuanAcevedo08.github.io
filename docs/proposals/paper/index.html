@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Juan Acevedo Preprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Code:wght@400;500&display=swap">
+<style>
+/* Layout: an arXiv preprint. One sheet of paper on a desk, title block, abstract, two-column body on wide screens. */
+:root{
+  --desk:#d9dde3; --paper:#ffffff; --ink:#16181d; --soft:#555b66; --rule:#c9ced6; --link:#1d4ed8; --mark:#b4232a; --hl:#fff4bf;
+  --serif:"STIX Two Text","Latin Modern Roman","Times New Roman",Georgia,serif; --code:"Fira Code",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 var(--serif);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--link);text-decoration:none} a:hover,a:focus-visible{text-decoration:underline;outline:none}
+.side{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;
+  font:14px var(--serif);color:#8a919c;letter-spacing:.06em}
+.sheet{max-width:880px;margin:40px auto 60px;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 50px -20px rgba(30,40,60,.35);
+  padding:clamp(28px,6vw,72px) clamp(20px,6vw,78px) 60px}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:8px;gap:12px;flex-wrap:wrap}
+h1{font-weight:700;font-size:clamp(26px,4.2vw,38px);line-height:1.18;text-align:center;margin:34px auto 18px;max-width:22ch;text-wrap:balance}
+.authors{text-align:center;font-size:18px}
+.authors sup{color:var(--mark)}
+.affil{text-align:center;font-size:14px;color:var(--soft);font-style:italic;margin:4px 0 0}
+.links{display:flex;justify-content:center;gap:18px;font:13px var(--code);margin:14px 0 0;flex-wrap:wrap}
+.abstract{max-width:62ch;margin:34px auto 8px;font-size:15.5px}
+.abstract h2{text-align:center;font-size:15px;font-weight:700;margin:0 0 6px;font-variant:small-caps;letter-spacing:.04em}
+.abstract p{margin:0;text-align:justify;hyphens:auto}
+.kw{max-width:62ch;margin:10px auto 0;font-size:14px}
+.cols{columns:2 300px;column-gap:38px;margin-top:34px;text-align:justify;hyphens:auto}
+.cols>*{break-inside:avoid-column}
+h2.s{break-after:avoid-column}
+.exps{columns:2 300px;column-gap:38px;text-align:justify;hyphens:auto}
+.exps .exp{break-inside:avoid-column}
+h2.s{font-size:19px;margin:22px 0 8px;font-weight:700} h2.s span{margin-right:10px}
+h3.ss{font-size:16.5px;margin:16px 0 4px;font-weight:700}
+p{margin:0 0 10px}
+.eq{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;font-style:italic;font-size:18px;position:relative}
+.eq .n{position:absolute;right:0;font-style:normal;font-size:15px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.9em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+figure{margin:18px 0;break-inside:avoid}
+figcaption{font-size:14px;color:var(--ink);margin-top:6px;text-align:left}
+figcaption b{font-weight:700}
+canvas{width:100%;height:auto;display:block;max-width:100%}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+caption{caption-side:top;text-align:left;font-size:14px;margin-bottom:6px}
+thead tr{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+tbody tr:last-child{border-bottom:2px solid var(--ink)}
+th,td{padding:5px 10px 5px 0;vertical-align:top}
+td.c{font-variant-numeric:tabular-nums;white-space:nowrap}
+.best{font-weight:700}
+.wide{column-span:all;margin:20px 0}
+.algo{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:14.5px;padding:6px 0;margin:14px 0}
+.algo .h{border-bottom:1px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.algo ol{margin:0;padding-left:28px;font-size:14.5px}
+.algo li{margin:2px 0}
+.algo .kw2{font-weight:700}
+.algo .cm{color:var(--soft);font-style:italic}
+.algo .now{background:var(--hl)}
+.exp{margin:10px 0 14px;text-align:left}
+.exp .meta{font-size:13.5px;color:var(--soft)}
+.exp ul{margin:4px 0 6px;padding-left:20px;font-size:15px}
+.exp code,code{font:13px var(--code);color:#3b3f48;background:#f2f4f7;padding:0 4px;border-radius:2px}
+.refs{font-size:14px;padding-left:0;list-style:none;margin:0}
+.refs li{display:grid;grid-template-columns:2.2em 1fr;margin-bottom:6px}
+.ack{font-size:15px}
+.cite{color:var(--link)}
+.foot{border-top:1px solid var(--rule);margin-top:30px;padding-top:8px;font-size:12.5px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:700px){.side{display:none}.sheet{margin:16px auto}}
+</style>
+</head>
+<body>
+<div class="side" id="side" aria-hidden="true"></div>
+<article class="sheet">
+  <div class="top"><span>Preprint · under review by recruiters</span><span id="stamp"></span></div>
+  <h1 id="title"></h1>
+  <div class="authors"><span id="author"></span><sup>1</sup></div>
+  <p class="affil" id="affil"></p>
+  <div class="links" id="links"></div>
+
+  <section class="abstract"><h2>Abstract</h2><p id="abstract"></p></section>
+  <p class="kw"><b><i>Keywords</i></b>: <span id="keywords"></span></p>
+
+  <div class="cols">
+    <h2 class="s"><span>1</span>Introduction</h2>
+    <div id="intro"></div>
+
+    <figure>
+      <canvas id="fig1" width="640" height="360" role="img" aria-label="Training loss and validation accuracy curves"></canvas>
+      <figcaption><b>Figure 1.</b> Learning curve of the author. Loss falls with practice; accuracy rises with every shipped project. Markers are the <span id="nproj"></span> projects in §3.</figcaption>
+    </figure>
+
+    <h2 class="s"><span>2</span>Method</h2>
+    <p>The author's toolbox is grouped into five families. Our objective combines theory and practice, weighted by curiosity:</p>
+    <div class="eq">𝓛 = 𝓛<sub>math</sub> + λ · 𝓛<sub>code</sub> + β · 𝓛<sub>ship</sub><span class="n">(1)</span></div>
+    <p>where λ, β &gt; 0 are tuned daily. Table 1 lists every component and whether it is a stable dependency or currently in training.</p>
+  </div>
+
+  <div class="wide tblwrap"><table id="t1"></table></div>
+
+  <div class="cols">
+    <h2 class="s"><span>3</span>Experiments</h2>
+    <p>We evaluate the method on <span id="nexp"></span> end-to-end projects. Summary results are reported in Table 2; each experiment is detailed below with code and, where available, a live demo.</p>
+  </div>
+  <div class="exps" id="exps"></div>
+
+  <div class="wide tblwrap"><table id="t2"></table></div>
+
+  <div class="cols">
+    <h2 class="s"><span>4</span>Training schedule</h2>
+    <p>Algorithm 1 describes the curriculum. Highlighted lines run at the time of writing.</p>
+    <div class="algo"><div class="h"><b>Algorithm 1</b> Becoming a Machine Learning Engineer</div><ol id="algo"></ol></div>
+
+    <h2 class="s"><span>5</span>Conclusion</h2>
+    <p id="concl"></p>
+
+    <h2 class="s">Acknowledgements</h2>
+    <div class="ack" id="ack"></div>
+
+    <h2 class="s">References</h2>
+    <ol class="refs" id="refs"></ol>
+  </div>
+  <div class="foot"><span>Proposal 2 / 5 · Research paper</span><span id="contact"></span></div>
+</article>
+<script src="../../data/profile.js"></script>
+<script src="../../data/skills.js"></script>
+<script src="../../data/projects.js"></script>
+<script src="../../data/journey.js"></script>
+<script src="../../data/certifications.js"></script>
+<script>
+(function(){
+const P=window.PORTFOLIO||{},pr=P.profile||{},$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const projects=P.projects||[],skills=P.skills||[],certs=P.certifications||[];
+const now=new Date();
+const id="arXiv:"+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")+".0"+String(projects.length*1000+804).slice(-4)+"v"+projects.length;
+$("#side").textContent=id+"  [cs.LG]  "+now.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+$("#stamp").textContent=id+" [cs.LG]";
+$("#title").textContent=(pr.tagline||"")+": A Machine Learning Engineer, End to End";
+$("#author").textContent=pr.name||"";
+const edu=(P.journey||[]).find(j=>j.type==="education");
+$("#affil").textContent="1 "+(edu?edu.place:"")+", "+(pr.location||"")+" · "+(pr.availability||"");
+$("#links").innerHTML=(pr.social||[]).map(s=>`<a href="${esc(s.url)}"${ext(s.url)}>[${esc(s.label)}]</a>`).join("")+(pr.resume?`<a href="${esc(pr.resume)}">[PDF]</a>`:"");
+const demos=projects.filter(p=>p.links&&p.links.demo).length;
+$("#abstract").textContent=(pr.intro||"")+` We present ${projects.length} projects across ${[...new Set(projects.map(p=>p.category))].length} problem families, ${demos} of them deployed as public demos, and a curriculum grounded in linear algebra, calculus, probability and statistics. Results suggest that a strong mathematical prior and a habit of shipping generalize well to real-world problems.`;
+$("#keywords").textContent=skills.flatMap(c=>c.items.filter(s=>s.level==="core").map(s=>s.name)).slice(0,9).join(" · ");
+$("#intro").innerHTML=(pr.about||[]).map((p,i)=>`<p>${esc(p)}${i===0?' <span class="cite">[1, 2]</span>':""}</p>`).join("");
+$("#nproj").textContent=projects.length;$("#nexp").textContent=projects.length;
+// Table 1
+let t1=`<caption><b>Table 1.</b> Components of the method. ✓ stable, ◐ in training.</caption><thead><tr><th>Family</th><th>Components</th><th>Notes</th></tr></thead><tbody>`;
+skills.forEach(c=>{t1+=`<tr><td><b>${esc(c.category)}</b></td><td>${c.items.map(s=>esc(s.name)+(s.level==="learning"?" ◐":" ✓")).join(", ")}</td><td><i>${esc(c.description||"")}</i></td></tr>`});
+$("#t1").innerHTML=t1+"</tbody>";
+// Experiments
+$("#exps").innerHTML=projects.map((p,i)=>{const l=p.links||{};return `<div class="exp"><h3 class="ss">3.${i+1} ${esc(p.title)}</h3>
+ <div class="meta">${esc(p.category)} · ${(p.stack||[]).slice(0,4).map(t=>"<code>"+esc(t)+"</code>").join(" ")}</div>
+ <p>${esc(p.summary)}</p>${p.highlights?`<ul>${p.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
+ <div>${l.repo?`<a href="${esc(l.repo)}"${ext(l.repo)}>code</a>`:""}${l.demo?` · <a href="${esc(l.demo)}"${ext(l.demo)}>demo</a>`:""}${l.article?` · <a href="${esc(l.article)}"${ext(l.article)}>article</a>`:""}</div></div>`}).join("");
+let t2=`<caption><b>Table 2.</b> Summary of experiments. Bold marks the featured result.</caption><thead><tr><th>#</th><th>Task</th><th>Family</th><th>Headline result</th><th>Deployed</th></tr></thead><tbody>`;
+projects.forEach((p,i)=>{t2+=`<tr${p.featured?' class="best"':""}><td class="c">${i+1}</td><td>${esc(p.title)}</td><td>${esc(p.category)}</td><td class="c">${p.metric?esc(p.metric.value)+" <span style='font-weight:400'>("+esc(p.metric.label)+")</span>":"—"}</td><td>${p.links&&p.links.demo?"Hugging Face":(p.stack||[]).includes("Koyeb")?"Koyeb":"—"}</td></tr>`});
+$("#t2").innerHTML=t2+"</tbody>";
+// Algorithm
+const J=P.journey||[];let a=`<li><span class="kw2">Input:</span> curiosity, a laptop, the universe</li><li><span class="kw2">Output:</span> ${esc(pr.role)}</li>`;
+a+=J.map(j=>`<li class="${j.status==="now"?"now":""}">${j.status==="next"?'<span class="kw2">schedule</span>':'<span class="kw2">train</span>'}(${esc(j.title)}) <span class="cm">▷ ${esc(j.place)}, ${esc(j.period.toLowerCase())}</span></li>`).join("");
+a+=`<li><span class="kw2">while</span> universe not understood <span class="kw2">do</span> learn() <span class="kw2">end</span></li>`;
+$("#algo").innerHTML=a;
+$("#concl").textContent=`We showed that a student in ${pr.location||""} can go from pure math to deployed models through deliberate practice. Future work includes MLOps, cloud deployment and production monitoring. The author is ${String(pr.availability||"").toLowerCase()}.`;
+$("#ack").innerHTML=(pr.interests||[]).map(i=>`<p><b>${esc(i.title)}.</b> ${esc(i.text)}</p>`).join("");
+$("#refs").innerHTML=certs.map((c,i)=>`<li><span>[${i+1}]</span><span>${esc(c.issuer)}. <a href="${esc(c.url)}"${ext(c.url)}><i>${esc(c.title)}</i></a>. ${esc(c.kind)}, ${esc(c.year)}.</span></li>`).join("");
+$("#contact").innerHTML="Correspondence: "+(pr.social||[]).slice(0,1).map(s=>`<a href="${esc(s.url)}"${ext(s.url)}>${esc(s.url.replace(/^https?:\/\//,""))}</a>`).join("");
+// Figure 1
+const cv=$("#fig1"),g=cv.getContext("2d"),W=cv.width,H=cv.height,L=56,R=20,T=18,B=44;
+g.fillStyle="#fff";g.fillRect(0,0,W,H);g.strokeStyle="#16181d";g.lineWidth=1;g.strokeRect(L,T,W-L-R,H-T-B);
+g.font="13px 'STIX Two Text', serif";g.fillStyle="#16181d";g.textAlign="center";
+for(let i=0;i<=5;i++){const x=L+(W-L-R)*i/5;g.beginPath();g.moveTo(x,H-B);g.lineTo(x,H-B+5);g.stroke();g.fillText(String(i*20),x,H-B+20)}
+g.fillText("practice (weeks)",L+(W-L-R)/2,H-8);
+g.textAlign="right";for(let i=0;i<=4;i++){const y=T+(H-T-B)*i/4;g.beginPath();g.moveTo(L-5,y);g.lineTo(L,y);g.stroke();g.fillText((1-i/4).toFixed(2),L-9,y+4)}
+const X=t=>L+(W-L-R)*t,Y=v=>T+(H-T-B)*(1-v);
+const loss=t=>.08+.86*Math.exp(-3.4*t)+.025*Math.sin(t*38)*(1-t);
+const acc=t=>.86-.72*Math.exp(-3*t)+.018*Math.sin(t*29+1)*(1-t);
+const draw=(f,col,dash)=>{g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(let i=0;i<=200;i++){const t=i/200;i?g.lineTo(X(t),Y(f(t))):g.moveTo(X(t),Y(f(t)))}g.stroke();g.setLineDash([])};
+draw(loss,"#b4232a",[]);draw(acc,"#1d4ed8",[6,4]);
+projects.slice().reverse().forEach((p,i,arr)=>{const t=(i+1)/(arr.length+1);g.fillStyle="#1d4ed8";g.beginPath();g.arc(X(t),Y(acc(t)),4.2,0,7);g.fill()});
+g.textAlign="left";g.fillStyle="#b4232a";g.fillRect(W-R-150,T+14,18,2);g.fillStyle="#16181d";g.fillText("training loss",W-R-126,T+19);
+g.strokeStyle="#1d4ed8";g.setLineDash([6,4]);g.beginPath();g.moveTo(W-R-150,T+36);g.lineTo(W-R-132,T+36);g.stroke();g.setLineDash([]);g.fillText("val. accuracy",W-R-126,T+40);
+})();
+</script>
+</body>
+</html>
