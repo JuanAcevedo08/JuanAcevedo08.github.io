@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Juan Acevedo Galaxy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: an interactive solar system. Juan is the star, each project is a planet you can click; the rest of the page floats as glass panels in space. */
+:root{
+  --void:#05050f; --glass:rgba(22,22,48,.55); --edge:rgba(170,180,255,.16); --fg:#eceaff; --muted:#a2a3c8;
+  --star:#ffcf6b; --aqua:#58e1d1; --rose:#ff6f91; --violet:#9a8cff;
+  --display:"Syne","Segoe UI",system-ui,sans-serif; --body:"Outfit","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--fg);font:16px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:14px;flex-wrap:wrap}
+nav.top b{font:800 18px var(--display);letter-spacing:.02em}
+nav.top div{display:flex;gap:18px;flex-wrap:wrap}
+nav.top a{text-decoration:none;color:var(--muted)} nav.top a:hover{color:var(--star)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;min-height:620px}
+.kick{font:500 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--aqua)}
+h1{font:800 clamp(42px,6.4vw,84px)/.95 var(--display);margin:14px 0 18px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--star),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font:600 clamp(19px,2vw,24px)/1.3 var(--display);margin:0 0 12px;max-width:26ch}
+.intro{color:var(--muted);max-width:48ch;margin:0 0 10px}
+.edu{font-size:14px;color:var(--star);margin:0 0 20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:600;background:var(--star);color:#1d1400;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:transparent;color:var(--fg);border:1px solid var(--edge)}
+.system{position:relative;aspect-ratio:1;max-width:100%;min-width:0}
+#orbits{width:100%;height:100%;display:block;cursor:grab}
+#orbits:active{cursor:grabbing}
+.hint{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:12.5px;color:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:rgba(8,8,24,.9);border:1px solid var(--edge);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s}
+.planets{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.planets button{font:500 13px var(--body);color:var(--fg);background:var(--glass);border:1px solid var(--edge);border-radius:99px;padding:6px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.planets button i{width:10px;height:10px;border-radius:50%}
+.planets button[aria-pressed="true"]{border-color:var(--star)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--star);outline-offset:2px}
+/* project panel */
+.panel{position:fixed;z-index:30;top:0;right:0;height:100%;width:min(440px,100%);background:rgba(10,10,28,.94);border-left:1px solid var(--edge);
+  backdrop-filter:blur(14px);padding:calc(28px + env(safe-area-inset-top,0px)) max(26px,env(safe-area-inset-right,0px)) 28px 26px;overflow:auto;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.panel.open{transform:none}
+.panel .x{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:none;border:1px solid var(--edge);color:var(--fg);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px}
+.panel .orb{width:64px;height:64px;border-radius:50%;margin-bottom:14px}
+.panel h2{font:800 28px/1.1 var(--display);margin:6px 0 10px}
+.panel .m{font:800 44px var(--display);color:var(--star);line-height:1}
+.panel .ml{color:var(--muted);font-size:13px;margin-bottom:14px}
+.panel ul{padding-left:18px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:12px 0}
+.chips li{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--edge);color:var(--fg)}
+.panel .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* sections */
+section{padding-block:80px}
+h2.s{font:800 clamp(30px,4vw,48px)/1 var(--display);margin:8px 0 26px;letter-spacing:-.02em}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(10px)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.about .glass{padding:26px}
+.about p{margin:0 0 12px;color:var(--muted)} .about p:first-child{color:var(--fg);font-size:18px}
+.ints{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ints div{padding:16px}
+.ints b{display:block;font:700 15px var(--display);color:var(--star)} .ints span{font-size:13.5px;color:var(--muted)}
+.belts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.belt{padding:20px}
+.belt h3{font:700 17px var(--display);margin:0 0 4px} .belt p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.belt li.learning{border-style:dashed;color:var(--aqua)}
+.trail{position:relative;display:grid;gap:14px;padding-left:34px}
+.trail::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--star),var(--violet),transparent)}
+.trail .glass{padding:16px 20px;position:relative}
+.trail .glass::before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--void);border:2px solid var(--violet)}
+.trail .now::before{background:var(--star);border-color:var(--star);box-shadow:0 0 16px var(--star)}
+.trail .done::before{background:var(--violet)}
+.trail h3{font:700 18px var(--display);margin:2px 0} .trail p{margin:0;color:var(--muted);font-size:14px}
+.trail .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:30px}
+.certs a{padding:14px 18px;text-decoration:none;display:block;transition:border-color .2s}
+.certs a:hover{border-color:var(--star)}
+.certs span{display:block;color:var(--muted);font-size:13px}
+.end{text-align:center;padding-block:100px 120px}
+.end h2{font:800 clamp(40px,7vw,88px)/1 var(--display);margin:0 0 20px}
+.end .btns{justify-content:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:20px}.about{grid-template-columns:1fr}}
+@media (max-width:520px){.ints{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="in">
+  <nav class="top"><b id="brand"></b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="#contact">Contact</a></div></nav>
+  <header class="hero">
+    <div>
+      <span class="kick" id="kick"></span>
+      <h1 id="name"></h1>
+      <p class="tag" id="tag"></p>
+      <p class="intro" id="intro"></p>
+      <p class="edu" id="edu"></p>
+      <div class="btns"><a class="btn" href="#skills">Explore the system</a><a class="btn g" href="#contact">Make contact</a></div>
+      <div class="planets" id="plist" aria-label="Projects"></div>
+    </div>
+    <div class="system"><canvas id="orbits" role="img" aria-label="Projects shown as planets orbiting a star. Use the project buttons to open each one."></canvas><div class="tip" id="tip"></div><p class="hint">Drag to spin · click a planet to open a project</p></div>
+  </header>
+</div>
+<aside class="panel" id="panel" aria-hidden="true"><button class="x" id="close" aria-label="Close project">×</button><div id="pbody"></div></aside>
+
+<section id="about"><div class="in"><span class="kick">Mission log</span><h2 class="s">The astronaut</h2>
+  <div class="about"><div class="glass" id="aboutTxt"></div><div class="ints" id="ints"></div></div></div></section>
+<section id="skills"><div class="in"><span class="kick">Asteroid belts</span><h2 class="s">What I work with</h2><div class="belts" id="belts"></div></div></section>
+<section id="path"><div class="in"><span class="kick">Trajectory</span><h2 class="s">Flight path</h2><div class="trail" id="trail"></div><div class="certs" id="certs"></div></div></section>
+<section class="end" id="contact"><div class="in"><span class="kick">Open channel</span><h2>Say hello<br>across the void.</h2><p style="color:var(--muted)" id="avail"></p><div class="btns" id="social"></div></div></section>
+
+<script src="../../data/profile.js"></script>
+<script src="../../data/skills.js"></script>
+<script src="../../data/projects.js"></script>
+<script src="../../data/journey.js"></script>
+<script src="../../data/certifications.js"></script>
+<script>
+(function(){
+const P=window.PORTFOLIO||{},pr=P.profile||{},$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const projects=P.projects||[],skills=P.skills||[];
+const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
+const sem=j=>j.semester?" · "+esc(j.semester):"";
+$("#brand").textContent=pr.shortName||"";
+$("#kick").textContent=[pr.level,pr.role].filter(Boolean).join(" ")+" · "+(pr.location||"");
+const w=(pr.shortName||"").split(" ");$("#name").innerHTML=esc(w[0])+"<br><span>"+esc(w.slice(1).join(" "))+"</span>";
+$("#tag").textContent=pr.tagline||"";$("#intro").textContent=pr.intro||"";$("#edu").textContent=eduTxt;
+const COLORS=["#ffb86b","#58e1d1","#ff6f91","#9a8cff","#8fe36b","#6bb8ff","#f5e06b"];
+// planets
+const planets=projects.map((p,i)=>({p,i,r:.2+i*(.62/Math.max(projects.length,1)),size:p.featured?15:9+((i*3)%4),speed:(.00026/(1+i*.45))*(i%2?1:1.15),a:i*2.1,col:COLORS[i%COLORS.length]}));
+$("#plist").innerHTML=planets.map(o=>`<button type="button" data-i="${o.i}" aria-pressed="false"><i style="background:${o.col}"></i>${esc(o.p.title)}</button>`).join("");
+const panel=$("#panel");
+function open(i){const o=planets[i],p=o.p,l=p.links||{};
+ $("#pbody").innerHTML=`<div class="orb" style="background:radial-gradient(circle at 35% 30%,#fff8,${o.col} 45%,#0008)"></div><span class="kick">${esc(p.category)}</span><h2>${esc(p.title)}</h2>
+ ${p.metric?`<div class="m">${esc(p.metric.value)}</div><div class="ml">${esc(p.metric.label)}</div>`:""}<p>${esc(p.summary)}</p>
+ ${p.highlights?`<ul>${p.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}<ul class="chips">${(p.stack||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ <div class="go">${l.repo?`<a class="btn" href="${esc(l.repo)}"${ext(l.repo)}>View code</a>`:""}${l.demo?`<a class="btn g" href="${esc(l.demo)}"${ext(l.demo)}>Live demo ↗</a>`:""}</div>`;
+ panel.classList.add("open");panel.setAttribute("aria-hidden","false");sel=i;
+ document.querySelectorAll("#plist button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));$("#close").focus()}
+function close(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");sel=-1;document.querySelectorAll("#plist button").forEach(b=>b.setAttribute("aria-pressed","false"))}
+$("#plist").addEventListener("click",e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i)});
+$("#close").addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+let sel=-1;
+// orbit canvas
+const cv=$("#orbits"),g=cv.getContext("2d"),tip=$("#tip");let S=0,spin=0,drag=null,vel=0,hover=-1;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;S=r.width;cv.width=S*d;cv.height=S*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener("resize",size);
+const pos=(o,t)=>{const a=o.a+t*o.speed+spin;const R=o.r*S/2;return [S/2+Math.cos(a)*R,S/2+Math.sin(a)*R*.42]};
+let T=0;
+function draw(now){T=reduce?0:now;g.clearRect(0,0,S,S);const c=S/2;
+ // orbits
+ planets.forEach(o=>{g.strokeStyle=o.i===hover||o.i===sel?"rgba(255,207,107,.55)":"rgba(170,180,255,.14)";g.lineWidth=1;g.beginPath();g.ellipse(c,c,o.r*S/2,o.r*S/2*.42,0,0,7);g.stroke()});
+ // sort for depth
+ const list=planets.map(o=>{const [x,y]=pos(o,T);return {o,x,y}}).sort((a,b)=>a.y-b.y);
+ const back=list.filter(e=>e.y<c),front=list.filter(e=>e.y>=c);
+ const planet=({o,x,y})=>{const depth=.75+.25*((y-c)/(o.r*S/2*.42||1)+1)/2;const s=o.size*depth*(o.i===hover?1.25:1);
+  const gr=g.createRadialGradient(x-s*.35,y-s*.35,s*.1,x,y,s);gr.addColorStop(0,"#ffffffcc");gr.addColorStop(.35,o.col);gr.addColorStop(1,"#05050f");
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,s,0,7);g.fill();if(o.p.featured){g.strokeStyle=o.col+"aa";g.lineWidth=2;g.beginPath();g.ellipse(x,y,s*1.9,s*.55,-.3,0,7);g.stroke()}
+  o._x=x;o._y=y;o._s=s};
+ back.forEach(planet);
+ // star
+ const sr=S*.075,glow=g.createRadialGradient(c,c,0,c,c,sr*3);glow.addColorStop(0,"rgba(255,207,107,.55)");glow.addColorStop(1,"rgba(255,207,107,0)");
+ g.fillStyle=glow;g.beginPath();g.arc(c,c,sr*3,0,7);g.fill();
+ const core=g.createRadialGradient(c-sr*.3,c-sr*.3,sr*.1,c,c,sr);core.addColorStop(0,"#fff6d8");core.addColorStop(1,"#ffb347");g.fillStyle=core;g.beginPath();g.arc(c,c,sr,0,7);g.fill();
+ g.fillStyle="#2a1700";g.font=`800 ${sr*.62}px Syne, sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText(pr.initials||"",c,c+1);
+ front.forEach(planet);
+ if(!drag){spin+=vel;vel*=.95}
+ if(!reduce)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+const hit=(e)=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=-1;planets.forEach(o=>{if(o._x!=null&&Math.hypot(o._x-x,o._y-y)<o._s+8)best=o.i});return [best,x,y]};
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,moved:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x;drag.x=e.clientX;drag.moved+=Math.abs(dx);spin+=dx*.008;vel=dx*.002;if(reduce)requestAnimationFrame(draw)}
+ const [i,x,y]=hit(e);hover=i;cv.style.cursor=i>=0?"pointer":"grab";
+ if(i>=0){tip.textContent=planets[i].p.title;tip.style.left=x+"px";tip.style.top=y+"px";tip.style.opacity=1}else tip.style.opacity=0});
+cv.addEventListener("pointerup",e=>{const moved=drag&&drag.moved>6;drag=null;if(!moved){const [i]=hit(e);if(i>=0)open(i)}});
+cv.addEventListener("pointerleave",()=>{tip.style.opacity=0;hover=-1});
+// sections
+$("#aboutTxt").innerHTML=(pr.about||[]).map(p=>`<p>${esc(p)}</p>`).join("");
+$("#ints").innerHTML=(pr.interests||[]).map(i=>`<div class="glass"><b>${esc(i.title)}</b><span>${esc(i.text)}</span></div>`).join("");
+$("#belts").innerHTML=skills.map(c=>`<div class="glass belt"><h3>${esc(c.category)}</h3><p>${esc(c.description||"")}</p><ul class="chips">${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`).join("");
+$("#trail").innerHTML=(P.journey||[]).map(j=>`<div class="glass ${esc(j.status)}"><span class="k">${j.status==="now"?"In orbit now":j.status==="done"?"Completed":"Next launch"} · ${esc(j.period)}</span><h3>${esc(j.title)}</h3><p>${esc(j.place)}${sem(j)}</p><p>${esc(j.text||"")}</p></div>`).join("");
+$("#certs").innerHTML=(P.certifications||[]).map(c=>`<a class="glass" href="${esc(c.url)}"${ext(c.url)}><b>${esc(c.title)}</b><span>${esc(c.issuer)} · ${esc(c.kind)} · ${esc(c.year)}</span></a>`).join("");
+$("#avail").textContent=pr.availability||"";
+$("#social").innerHTML=(pr.social||[]).map((s,i)=>`<a class="btn${i?" g":""}" href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
+// starfield with parallax
+const sc=$("#stars"),sg=sc.getContext("2d");let stars=[];
+function ss(){sc.width=innerWidth;sc.height=innerHeight;stars=Array.from({length:Math.round(innerWidth*innerHeight/3500)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z:Math.random(),t:Math.random()*6}))}
+ss();addEventListener("resize",ss);
+function sd(now){sg.clearRect(0,0,sc.width,sc.height);const sy=scrollY;
+ for(const s of stars){const y=((s.y-sy*s.z*.3)%sc.height+sc.height)%sc.height;const a=.3+.7*Math.abs(Math.sin(now/1400+s.t));sg.fillStyle=`rgba(230,230,255,${a*(.3+s.z*.7)})`;sg.fillRect(s.x,y,s.z*1.8+.4,s.z*1.8+.4)}
+ if(!reduce)requestAnimationFrame(sd)}
+requestAnimationFrame(sd);if(reduce)addEventListener("scroll",()=>requestAnimationFrame(sd),{passive:true});
+})();
+</script>
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../bento/index.html" title="Bento">1</a><a href="../road/index.html" title="Open Road">2</a><a href="../swiss/index.html" title="Swiss">3</a><a href="../galaxy/index.html" aria-current="page" title="Galaxy">4</a><a href="../neural/index.html" title="Neural Playground">5</a><a href="../cockpit/index.html" title="Moto Cockpit">6</a><a href="../aurora/index.html" title="Aurora">7</a><a href="../tracker/index.html" title="Experiment Tracker">8</a></span><span class="pp-name">Galaxy</span></nav>
+<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
+.pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
+.pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
+.pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
+@media (max-width:560px){.pp-name{display:none}.pp-switch{gap:6px;padding-left:10px}.pp-nums a{width:25px;height:25px}}</style>
+</body>
+</html>

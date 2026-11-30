@@ -124,7 +124,7 @@ a:focus-visible{outline:2px solid var(--sunset);outline-offset:3px}
   <svg class="moto-rider" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#0f100c" stroke-width="6" stroke-linecap="round"><circle cx="24" cy="58" r="16"/><circle cx="96" cy="58" r="16"/><path d="M24 58 46 30h30l10-10h12M76 30l20 28M46 30l12 24h20"/></g><circle cx="58" cy="14" r="9" fill="#0f100c"/><path d="M52 22 62 30 70 30" stroke="#0f100c" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
   <div class="in">
     <nav class="top"><b id="brand"></b><div><a href="#about">About</a><a href="#route">Route</a><a href="#stops">Projects</a><a href="#garage">Garage</a><a href="#contact">Contact</a></div></nav>
-    <p class="mono" style="margin-top:60px;opacity:.85" id="eyebrow"></p>
+    <p class="mono" style="margin-top:60px;opacity:.85" id="eyebrow"></p><p class="mono" style="opacity:.85;margin:6px 0 0" id="edu"></p>
     <h1 id="name"></h1>
     <p class="sub" id="tagline"></p>
     <div class="meta" id="meta"></div>
@@ -157,7 +157,7 @@ a:focus-visible{outline:2px solid var(--sunset);outline-offset:3px}
   <p class="mono" style="color:var(--sunset)">Next town</p><h2>Ride along?</h2>
   <p class="lead" style="margin:0 auto" id="avail"></p>
   <div class="links" id="social"></div>
-  <p class="foot mono">Proposal 4 / 5 · Open Road</p>
+  <p class="foot mono">Open Road</p>
 </div></footer>
 <script src="../../data/profile.js"></script>
 <script src="../../data/skills.js"></script>
@@ -171,6 +171,9 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
 const projects=P.projects||[],skills=P.skills||[];
 $("#brand").textContent=pr.shortName||"";
+const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
+const sem=j=>j.semester?" · "+esc(j.semester):"";
+$("#edu").textContent=eduTxt;
 $("#eyebrow").textContent=[pr.level,pr.role].filter(Boolean).join(" ")+" · "+(pr.location||"");
 $("#name").textContent=pr.name||"";
 $("#tagline").textContent=pr.tagline||"";
@@ -179,7 +182,7 @@ $("#aboutTxt").innerHTML=[pr.intro,...(pr.about||[])].map(p=>`<p>${esc(p)}</p>`)
 $("#signs").innerHTML=(pr.interests||[]).map(i=>`<div class="sign"><strong>${esc(i.title)}</strong><span>${esc(i.text)}</span></div>`).join("");
 const J=P.journey||[];
 $("#road").insertAdjacentHTML("beforeend",J.map((j,i)=>`<div class="km ${esc(j.status)}"><div class="post"><small>KM</small>${String(i*120).padStart(3,"0")}</div>
- <div class="card"><span class="mono">${j.status==="done"?"Passed":j.status==="now"?"Riding now":"Next town"} · ${esc(j.period)}</span><h3>${esc(j.title)}</h3><p>${esc(j.place)}. ${esc(j.text)}</p>
+ <div class="card"><span class="mono">${j.status==="done"?"Passed":j.status==="now"?"Riding now":"Next town"} · ${esc(j.period)}</span><h3>${esc(j.title)}</h3><p>${esc(j.place)}${sem(j)}. ${esc(j.text)}</p>
  <ul class="tags">${(j.tags||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>`).join(""));
 $("#stopList").innerHTML=projects.map((p,i)=>{const l=p.links||{};return `<article class="stop${p.featured?" feat":""}">
  <div class="stamp">STOP<br>${String(i+1).padStart(2,"0")}<br>${esc((p.category||"").split(" ")[0])}</div>
@@ -209,12 +212,12 @@ function topo(){const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.
 topo();addEventListener("resize",topo);
 })();
 </script>
-<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All proposals</a><span class="pp-nums"><a href="../terminal/index.html" title="Terminal">1</a><a href="../paper/index.html" title="Paper">2</a><a href="../bento/index.html" title="Bento">3</a><a href="../road/index.html" aria-current="page" title="Open Road">4</a><a href="../swiss/index.html" title="Swiss">5</a></span><span class="pp-name">4/5 · Open Road</span></nav>
-<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 24px)}
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../bento/index.html" title="Bento">1</a><a href="../road/index.html" aria-current="page" title="Open Road">2</a><a href="../swiss/index.html" title="Swiss">3</a><a href="../galaxy/index.html" title="Galaxy">4</a><a href="../neural/index.html" title="Neural Playground">5</a><a href="../cockpit/index.html" title="Moto Cockpit">6</a><a href="../aurora/index.html" title="Aurora">7</a><a href="../tracker/index.html" title="Experiment Tracker">8</a></span><span class="pp-name">Open Road</span></nav>
+<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
 .pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
-.pp-nums{display:flex;gap:4px}.pp-nums a{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
+.pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
 .pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
 .pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
-@media (max-width:520px){.pp-name{display:none}.pp-switch{gap:6px}}</style>
+@media (max-width:560px){.pp-name{display:none}.pp-switch{gap:6px;padding-left:10px}.pp-nums a{width:25px;height:25px}}</style>
 </body>
 </html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Juan Acevedo Aurora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: glass over a moving aurora. Kinetic name, 3D tilt project cards in a snap carousel, journey as cards that stack while you scroll. */
+:root{
+  --bg:#f4f6f8; --glass:rgba(255,255,255,.55); --edge:rgba(255,255,255,.8); --fg:#0f1720; --muted:#4f5b69; --shadow:rgba(15,23,32,.14);
+  --mint:#6fe3bf; --sky:#7cc4ff; --peach:#ffb38a; --sun:#ffe07a; --deep:#0f1720;
+  --display:"Unbounded","Segoe UI",system-ui,sans-serif; --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f14;--glass:rgba(20,28,36,.55);--edge:rgba(255,255,255,.1);--fg:#eef3f7;--muted:#a3afbc;--shadow:rgba(0,0,0,.5);--deep:#eef3f7;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0f14;--glass:rgba(20,28,36,.55);--edge:rgba(255,255,255,.1);--fg:#eef3f7;--muted:#a3afbc;--shadow:rgba(0,0,0,.5);--deep:#eef3f7;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+.aurora{position:fixed;inset:-20%;z-index:0;filter:blur(70px) saturate(1.2);opacity:.75;pointer-events:none}
+.aurora i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;mix-blend-mode:normal;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--mint);left:10%;top:5%}
+.aurora i:nth-child(2){background:var(--sky);right:5%;top:20%;animation-duration:28s;animation-delay:-6s}
+.aurora i:nth-child(3){background:var(--peach);left:30%;bottom:0;animation-duration:25s;animation-delay:-12s}
+.aurora i:nth-child(4){background:var(--sun);right:25%;bottom:15%;width:30vmax;height:30vmax;animation-duration:30s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.9)}}
+.spot{position:fixed;z-index:1;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px}
+.wrap{position:relative;z-index:2}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:24px;box-shadow:0 20px 50px -30px var(--shadow)}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:12px 18px;border-radius:99px}
+nav.top b{font:700 14px var(--display)}
+nav.top div{display:flex;gap:18px;flex-wrap:wrap} nav.top a{text-decoration:none;color:var(--muted);font-weight:500} nav.top a:hover{color:var(--fg)}
+.hero{padding-block:80px 50px;text-align:center}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:99px;font-size:13.5px;font-weight:500}
+.pill b{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+h1{font:800 clamp(44px,9.5vw,132px)/.95 var(--display);margin:26px 0 18px;letter-spacing:-.04em}
+h1 .ch{display:inline-block;transform:translateY(0);transition:transform .25s}
+h1 .ch:hover{transform:translateY(-10px) rotate(-4deg);color:transparent;-webkit-text-stroke:2px var(--fg)}
+h1 .ln{display:block}
+.tag{font:500 clamp(18px,2.2vw,26px) var(--display);margin:0 auto 12px;max-width:30ch;line-height:1.3}
+.intro{color:var(--muted);max-width:56ch;margin:0 auto 6px}
+.edu{font-weight:700;font-size:14px;margin:0 auto 26px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:14px 24px;border-radius:99px;text-decoration:none;background:var(--deep);color:var(--bg);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn.g{background:var(--glass);color:var(--fg);border:1px solid var(--edge);backdrop-filter:blur(10px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:50px}
+.stats div{padding:18px;text-align:left}
+.stats strong{display:block;font:800 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:14px}
+.ticker{overflow:hidden;padding-block:24px;margin-top:30px}
+.ticker div{display:flex;gap:40px;width:max-content;animation:tick 30s linear infinite;font:700 clamp(22px,3vw,34px) var(--display);white-space:nowrap}
+.ticker span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding-block:70px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+h2{font:800 clamp(30px,4.4vw,56px)/1 var(--display);margin:0;letter-spacing:-.03em}
+.sh p{color:var(--muted);margin:0;max-width:40ch}
+.car-ctl{display:flex;gap:8px}
+.car-ctl button{width:46px;height:46px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--fg)}
+/* carousel */
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 30px;scrollbar-width:none;perspective:1000px}
+.car::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(380px,84vw);scroll-snap-align:start;padding:26px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .15s ease-out;min-height:420px;display:flex;flex-direction:column}
+.card .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.45),transparent 55%);opacity:0;transition:opacity .2s}
+.card:hover .glare{opacity:1}
+.card .cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card h3{font:700 23px/1.15 var(--display);margin:10px 0 12px;letter-spacing:-.02em;transform:translateZ(30px)}
+.card .m{font:800 50px/1 var(--display);margin:4px 0 2px;transform:translateZ(40px);background:linear-gradient(90deg,#14a37f,#2b86d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .ml{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card p{color:var(--muted);margin:0 0 14px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 16px}
+.chips li{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--edge)}
+.card .go{display:flex;gap:10px;flex-wrap:wrap}
+.card .go a{font-weight:700;font-size:14px;text-decoration:none;padding:9px 14px;border-radius:99px;background:var(--deep);color:var(--bg)}
+.card .go a+a{background:transparent;color:var(--fg);border:1px solid var(--muted)}
+.card.feat{flex-basis:min(520px,88vw)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sg{padding:22px}
+.sg h3{font:700 16px var(--display);margin:0 0 4px} .sg p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.sg .chips li{transition:transform .2s,background .2s;cursor:default}
+.sg .chips li:hover{transform:scale(1.1);background:var(--mint);color:#08251b}
+.sg .chips li.learning{border-style:dashed}
+/* stacking journey */
+.stack{display:grid;gap:0}
+.stk{position:sticky;padding:26px 28px;margin-bottom:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;min-height:150px}
+.stk .when{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.stk .when i{display:block;width:12px;height:12px;border-radius:50%;margin-bottom:8px;background:var(--muted)}
+.stk.done .when i{background:#14a37f} .stk.now .when i{background:#f59e0b;box-shadow:0 0 0 5px rgba(245,158,11,.25)}
+.stk h3{font:700 22px var(--display);margin:0 0 4px;letter-spacing:-.02em}
+.stk p{margin:0 0 8px;color:var(--muted)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
+.certs a{display:block;padding:16px 18px;text-decoration:none;transition:transform .2s}
+.certs a:hover{transform:translateY(-3px)} .certs span{display:block;color:var(--muted);font-size:13.5px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.about .glass{padding:26px} .about p{margin:0 0 12px;color:var(--muted)} .about p:first-child{color:var(--fg);font-size:19px;font-weight:500}
+.ints{display:grid;grid-template-columns:1fr 1fr;gap:12px} .ints div{padding:16px} .ints b{display:block;font:700 14px var(--display);margin-bottom:4px} .ints span{font-size:13.5px;color:var(--muted)}
+.end{text-align:center;padding-block:100px 130px}
+.end h2{font-size:clamp(40px,8vw,110px);margin-bottom:24px}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.stk{grid-template-columns:1fr;gap:8px}}
+@media (max-width:480px){.ints{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aurora i,.ticker div{animation:none}.card,.btn,h1 .ch{transition:none}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="wrap">
+<div class="in"><nav class="top glass"><b id="brand"></b><div><a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></div>
+<header class="hero"><div class="in">
+  <span class="pill glass"><b></b><span id="avail"></span></span>
+  <h1 id="name" aria-label=""></h1>
+  <p class="tag" id="tag"></p>
+  <p class="intro" id="intro"></p>
+  <p class="edu" id="edu"></p>
+  <div class="btns"><a class="btn mag" href="#work">View my work</a><a class="btn g mag" href="#contact">Say hi</a></div>
+  <div class="stats" id="stats"></div>
+</div>
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+</header>
+<section id="work"><div class="in"><div class="sh"><div><h2>Selected work</h2></div><div class="car-ctl"><button class="glass" type="button" id="prev" aria-label="Previous project">←</button><button class="glass" type="button" id="next" aria-label="Next project">→</button></div></div>
+  <div class="car" id="car"></div></div></section>
+<section id="skills"><div class="in"><div class="sh"><h2>Toolbox</h2><p>Dashed = currently learning. Hover to feel them.</p></div><div class="skills" id="sk"></div></div></section>
+<section id="journey"><div class="in"><div class="sh"><h2>Journey</h2><p>Keep scrolling: each stage stacks on the last.</p></div><div class="stack" id="stack"></div><div class="certs" id="certs"></div></div></section>
+<section id="about"><div class="in"><div class="sh"><h2>About</h2></div><div class="about"><div class="glass" id="aboutTxt"></div><div class="ints" id="ints"></div></div></div></section>
+<section class="end" id="contact"><div class="in"><h2>Let's make<br>something real.</h2><div class="btns" id="social"></div></div></section>
+</div>
+<script src="../../data/profile.js"></script>
+<script src="../../data/skills.js"></script>
+<script src="../../data/projects.js"></script>
+<script src="../../data/journey.js"></script>
+<script src="../../data/certifications.js"></script>
+<script>
+(function(){
+const P=window.PORTFOLIO||{},pr=P.profile||{},$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer: fine)").matches;
+const projects=P.projects||[],skills=P.skills||[];
+const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
+const sem=j=>j.semester?" · "+esc(j.semester):"";
+$("#brand").textContent=pr.shortName||"";$("#avail").textContent=pr.availability||"";
+const nm=$("#name");nm.setAttribute("aria-label",pr.shortName||"");
+nm.innerHTML=(pr.shortName||"").split(" ").map(w=>`<span class="ln" aria-hidden="true">${[...w].map(c=>`<span class="ch">${esc(c)}</span>`).join("")}</span>`).join("");
+$("#tag").textContent=pr.tagline||"";$("#intro").textContent=pr.intro||"";$("#edu").textContent=eduTxt;
+const nS=skills.reduce((n,c)=>n+c.items.length,0);
+$("#stats").innerHTML=[[projects.length,"projects shipped"],[projects.filter(p=>p.links&&p.links.demo).length,"live demos"],[nS,"tools & topics"],[(P.certifications||[]).length,"certifications"]]
+ .map(([n,l])=>`<div class="glass"><strong data-n="${n}">${reduce?n:0}</strong><span>${esc(l)}</span></div>`).join("");
+if(!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n;let i=0;const s=()=>{el.textContent=i;if(i++<n)setTimeout(s,60)};s();io.unobserve(el)}));document.querySelectorAll("[data-n]").forEach(e=>io.observe(e))}
+const words=[pr.role,"Python","Math first","PyTorch","FastAPI","Motorcycles","Farms","The universe","Scikit-learn","Docker"].filter(Boolean);
+const tk=words.map(w=>`<span>${esc(w)}</span><span>✦</span>`).join("");$("#ticker").innerHTML=tk+tk;
+// carousel
+$("#car").innerHTML=projects.map(p=>{const l=p.links||{};return `<article class="glass card${p.featured?" feat":""}"><div class="glare"></div><span class="cat">${esc(p.category)}${p.featured?" · Featured":""}</span><h3>${esc(p.title)}</h3>
+ ${p.metric?`<div class="m">${esc(p.metric.value)}</div><div class="ml">${esc(p.metric.label)}</div>`:""}<p>${esc(p.summary)}</p>
+ <ul class="chips">${(p.stack||[]).slice(0,p.featured?7:4).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ <div class="go">${l.repo?`<a href="${esc(l.repo)}"${ext(l.repo)}>Code</a>`:""}${l.demo?`<a href="${esc(l.demo)}"${ext(l.demo)}>Live demo ↗</a>`:""}</div></article>`}).join("");
+const car=$("#car");const by=d=>car.scrollBy({left:d*(car.querySelector(".card").offsetWidth+18),behavior:reduce?"auto":"smooth"});
+$("#prev").onclick=()=>by(-1);$("#next").onclick=()=>by(1);
+if(fine&&!reduce){document.querySelectorAll(".card").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*12}deg)`;c.style.setProperty("--gx",x*100+"%");c.style.setProperty("--gy",y*100+"%")});
+ c.addEventListener("pointerleave",()=>c.style.transform="")});
+ // magnetic buttons
+ document.addEventListener("pointerover",e=>{const b=e.target.closest(".mag");if(!b||b._m)return;b._m=1;
+  b.addEventListener("pointermove",ev=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(ev.clientX-r.left-r.width/2)*.25}px,${(ev.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener("pointerleave",()=>b.style.transform="")});
+ const spot=$("#spot");addEventListener("pointermove",e=>{spot.style.left=e.clientX+"px";spot.style.top=e.clientY+"px"},{passive:true})}
+$("#sk").innerHTML=skills.map(c=>`<div class="glass sg"><h3>${esc(c.category)}</h3><p>${esc(c.description||"")}</p><ul class="chips">${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`).join("");
+$("#stack").innerHTML=(P.journey||[]).map((j,i)=>`<article class="glass stk ${esc(j.status)}" style="top:calc(90px + ${i*14}px)"><div class="when"><i></i>${j.status==="done"?"Completed":j.status==="now"?"Now":"Next"}<br><span style="font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0">${esc(j.period)}</span></div>
+ <div><h3>${esc(j.title)}</h3><p>${esc(j.place)}${sem(j)}</p><p>${esc(j.text||"")}</p><ul class="chips">${(j.tags||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
+$("#certs").innerHTML=(P.certifications||[]).map(c=>`<a class="glass" href="${esc(c.url)}"${ext(c.url)}><b>${esc(c.title)}</b><span>${esc(c.issuer)} · ${esc(c.year)}</span></a>`).join("");
+$("#aboutTxt").innerHTML=(pr.about||[]).map(p=>`<p>${esc(p)}</p>`).join("");
+$("#ints").innerHTML=(pr.interests||[]).map(i=>`<div class="glass"><b>${esc(i.title)}</b><span>${esc(i.text)}</span></div>`).join("");
+$("#social").innerHTML=(pr.social||[]).map((s,i)=>`<a class="btn mag${i?" g":""}" href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
+})();
+</script>
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../bento/index.html" title="Bento">1</a><a href="../road/index.html" title="Open Road">2</a><a href="../swiss/index.html" title="Swiss">3</a><a href="../galaxy/index.html" title="Galaxy">4</a><a href="../neural/index.html" title="Neural Playground">5</a><a href="../cockpit/index.html" title="Moto Cockpit">6</a><a href="../aurora/index.html" aria-current="page" title="Aurora">7</a><a href="../tracker/index.html" title="Experiment Tracker">8</a></span><span class="pp-name">Aurora</span></nav>
+<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
+.pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
+.pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
+.pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
+@media (max-width:560px){.pp-name{display:none}.pp-switch{gap:6px;padding-left:10px}.pp-nums a{width:25px;height:25px}}</style>
+</body>
+</html>

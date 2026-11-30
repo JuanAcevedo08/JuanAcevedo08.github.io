@@ -18,6 +18,11 @@ PORTFOLIO.profile = {
   intro:
     "I build machine learning systems end to end: from pure math and raw data to trained models served through APIs and live demos.",
 
+  // Your university. Shown as "College" so recruiters know it is your degree.
+  college: "UNIMINUTO",
+  degree: "Data Science & Artificial Intelligence",
+  semester: "", // e.g. "5th semester". Leave "" to hide it.
+
   location: "Colombia",
   timezone: "America/Bogota",
   availability: "Open to internships & junior ML roles",

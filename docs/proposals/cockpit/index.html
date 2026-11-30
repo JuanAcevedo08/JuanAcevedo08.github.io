@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Juan Acevedo Cockpit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: a motorcycle dashboard. Ignition sweep in the hero, a fixed speedometer that reads scroll as speed and shifts gear per section. */
+:root{
+  --carbon:#111214; --panel:#1a1c20; --edge:#2c2f36; --fg:#f2f2f0; --muted:#9a9ea8;
+  --amber:#ffae00; --red:#ff3131; --cool:#5fd3ff;
+  --display:"Chakra Petch","Segoe UI",system-ui,sans-serif; --body:"Barlow","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--fg);font:16px/1.6 var(--body);
+  background:var(--carbon);background-image:linear-gradient(45deg,#16171a 25%,transparent 25%,transparent 75%,#16171a 75%),linear-gradient(45deg,#16171a 25%,transparent 25%,transparent 75%,#16171a 75%);background-size:6px 6px;background-position:0 0,3px 3px}
+a{color:inherit}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.d{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em}
+nav.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:12px;flex-wrap:wrap}
+nav.top b{font:700 17px var(--display);letter-spacing:.1em}
+nav.top div{display:flex;gap:18px;flex-wrap:wrap} nav.top a{text-decoration:none;color:var(--muted);font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase}
+nav.top a:hover{color:var(--amber)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding-block:30px 70px}
+.kick{font:600 12.5px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+h1{font:700 clamp(46px,7vw,96px)/.9 var(--display);text-transform:uppercase;margin:12px 0 16px;letter-spacing:-.01em}
+h1 span{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.tag{font:600 clamp(18px,2vw,23px) var(--display);margin:0 0 10px}
+.intro{color:var(--muted);max-width:48ch;margin:0 0 8px}
+.edu{font:600 13px var(--display);letter-spacing:.06em;color:var(--cool);margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:13px 20px;border-radius:4px;text-decoration:none;background:var(--red);color:#fff;border:0;cursor:pointer;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:filter .2s}
+.btn:hover{filter:brightness(1.15)} .btn.o{background:var(--panel);color:var(--fg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.dash{position:relative;background:radial-gradient(circle at 50% 40%,#202329,#0c0d0f 70%);border:1px solid var(--edge);border-radius:50% 50% 24px 24px/40% 40% 24px 24px;padding:24px;box-shadow:inset 0 0 40px #000,0 30px 60px -30px #000;min-width:0}
+.dash svg{width:100%;height:auto;display:block}
+.lcd{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;font:600 13px var(--display);letter-spacing:.1em;color:var(--cool);margin-top:6px;text-transform:uppercase}
+.lcd b{color:var(--fg);font-size:18px;font-variant-numeric:tabular-nums}
+/* fixed mini speedo */
+.hud{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;
+  background:radial-gradient(circle,#1d2026,#0b0c0e);border:1px solid var(--edge);box-shadow:0 10px 30px -10px #000}
+.hud svg{width:100%;height:100%}
+.hud .gear{position:absolute;inset:0;display:grid;place-items:center;font:700 34px var(--display);color:var(--amber);padding-top:16px}
+.hud .kmh{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:600 10px var(--display);letter-spacing:.1em;color:var(--muted)}
+section{padding-block:80px;scroll-margin-top:20px}
+h2{font:700 clamp(32px,4.4vw,56px)/1 var(--display);text-transform:uppercase;margin:10px 0 28px}
+h2 em{font-style:normal;color:var(--amber)}
+.plate{background:var(--panel);border:1px solid var(--edge);border-radius:10px}
+/* gauges */
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gauge{padding:18px;text-align:center}
+.gauge svg{width:140px;max-width:100%;height:auto}
+.gauge h3{font:700 15px var(--display);letter-spacing:.08em;text-transform:uppercase;margin:4px 0}
+.gauge p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.gauge ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.gauge li{font:600 12px var(--display);letter-spacing:.04em;border:1px solid var(--edge);padding:2px 8px;border-radius:3px}
+.gauge li.learning{color:var(--amber);border-color:#5a4410}
+.needle{transition:transform 1.4s cubic-bezier(.3,1.6,.5,1);transform-origin:70px 80px}
+.gauge .pct{font:700 14px var(--display);letter-spacing:.1em;color:var(--fg);margin:2px 0 4px}
+/* laps */
+.laps{display:grid;gap:12px}
+.lap{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:20px;padding:20px;align-items:start;transition:border-color .2s,transform .2s}
+.lap:hover{border-color:var(--amber);transform:translateX(6px)}
+.lap .no{font:700 40px/1 var(--display);color:var(--edge);-webkit-text-stroke:1px var(--muted)}
+.lap h3{font:700 22px var(--display);margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+.lap p{margin:0 0 10px;color:var(--muted);max-width:66ch}
+.lap ul.h{margin:0 0 10px;padding-left:18px;color:var(--muted)}
+.lap .stk{font:600 12px var(--display);letter-spacing:.06em;color:var(--cool);text-transform:uppercase}
+.lap .rt{text-align:right;min-width:120px}
+.lap .rt strong{display:block;font:700 34px/1 var(--display);color:var(--amber)}
+.lap .rt span{font-size:12px;color:var(--muted)}
+.lap .go{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.lap .go a{font:700 12.5px var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--red)}
+.feat{border-color:#5a4410;background:linear-gradient(90deg,#241d0e,var(--panel) 60%)}
+/* trip */
+.trip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.leg{padding:16px;position:relative;overflow:hidden}
+.leg .odo{font:700 22px var(--display);letter-spacing:.12em;background:#000;color:var(--fg);display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.leg.now .odo{color:var(--amber)} .leg.next .odo{color:var(--muted)}
+.leg h3{font:700 16px var(--display);margin:0 0 4px;text-transform:uppercase;letter-spacing:.03em}
+.leg p{margin:0;font-size:13.5px;color:var(--muted)}
+.leg .st{position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.leg.done .st{background:#46d27a} .leg.now .st{background:var(--amber);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:22px}
+.certs a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;text-decoration:none;font-size:14px}
+.certs a:hover{border-color:var(--amber)} .certs span{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.about .plate{padding:24px} .about p{margin:0 0 12px;color:var(--muted)} .about p:first-child{color:var(--fg);font-size:18px}
+.ints{display:grid;gap:10px} .ints .plate{padding:14px 16px} .ints b{font:700 15px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--amber);display:block} .ints span{font-size:13.5px;color:var(--muted)}
+.end{text-align:center;padding-block:100px 140px}
+.end h2{font-size:clamp(40px,7vw,90px)} .end .btns{justify-content:center}
+@media (max-width:900px){.hero,.about{grid-template-columns:1fr}.lap{grid-template-columns:1fr}.lap .rt{text-align:left}.lap .no{display:none}}
+@media (max-width:520px){.hud{width:96px;height:96px}.hud .gear{font-size:26px}.hud .kmh{bottom:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.needle,.lap{transition:none}.leg.now .st{animation:none}}
+</style>
+</head>
+<body>
+<div class="in">
+<nav class="top"><b id="brand"></b><div><a href="#gauges">Skills</a><a href="#laps">Projects</a><a href="#trip">Path</a><a href="#about">Rider</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" data-gear="N">
+  <div>
+    <span class="kick" id="kick"></span>
+    <h1 id="name"></h1>
+    <p class="tag" id="tag"></p>
+    <p class="intro" id="intro"></p>
+    <p class="edu" id="edu"></p>
+    <div class="btns"><button class="btn" type="button" id="ignite">Start engine</button><a class="btn o" href="#laps">See projects</a></div>
+  </div>
+  <div class="dash">
+    <svg viewBox="0 0 300 220" id="tacho" role="img" aria-label="Tachometer"></svg>
+    <div class="lcd"><span>Projects <b id="lp">0</b></span><span>Demos <b id="ld">0</b></span><span>Skills <b id="ls">0</b></span><span id="lclock">--:--</span></div>
+  </div>
+</header>
+</div>
+<div class="hud" aria-hidden="true"><svg viewBox="0 0 128 128" id="hudsvg"></svg><div class="gear" id="gear">N</div><div class="kmh"><span id="kmh">0</span> km/h</div></div>
+
+<section id="gauges" data-gear="1"><div class="in"><span class="kick">Instrument cluster</span><h2>Skills <em>gauges</em></h2><div class="gauges" id="gg"></div></div></section>
+<section id="laps" data-gear="2"><div class="in"><span class="kick">Track record</span><h2>Projects, <em>lap by lap</em></h2><div class="laps" id="laplist"></div></div></section>
+<section id="trip" data-gear="3"><div class="in"><span class="kick">Trip meter</span><h2>The <em>route</em></h2><div class="trip" id="legs"></div><div class="certs" id="certs"></div></div></section>
+<section id="about" data-gear="4"><div class="in"><span class="kick">Rider profile</span><h2>Who's <em>riding</em></h2><div class="about"><div class="plate" id="aboutTxt"></div><div class="ints" id="ints"></div></div></div></section>
+<section class="end" id="contact" data-gear="5"><div class="in"><span class="kick">Pit stop</span><h2>Ride <em>with me</em></h2><p style="color:var(--muted)" id="avail"></p><div class="btns" id="social"></div></div></section>
+<script src="../../data/profile.js"></script>
+<script src="../../data/skills.js"></script>
+<script src="../../data/projects.js"></script>
+<script src="../../data/journey.js"></script>
+<script src="../../data/certifications.js"></script>
+<script>
+(function(){
+const P=window.PORTFOLIO||{},pr=P.profile||{},$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const projects=P.projects||[],skills=P.skills||[];
+const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
+const sem=j=>j.semester?" · "+esc(j.semester):"";
+$("#brand").textContent=pr.shortName||"";
+$("#kick").textContent=[pr.level,pr.role].filter(Boolean).join(" ")+" · "+(pr.location||"");
+const w=(pr.shortName||"").split(" ");$("#name").innerHTML=esc(w[0])+"<br><span>"+esc(w.slice(1).join(" "))+"</span>";
+$("#tag").textContent=pr.tagline||"";$("#intro").textContent=pr.intro||"";$("#edu").textContent=eduTxt;
+const nS=skills.reduce((n,c)=>n+c.items.length,0),nD=projects.filter(p=>p.links&&p.links.demo).length;
+$("#lp").textContent=projects.length;$("#ld").textContent=nD;$("#ls").textContent=nS;
+const tick=()=>{try{$("#lclock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:pr.timezone||"America/Bogota",hour:"2-digit",minute:"2-digit"})}catch(e){}};tick();setInterval(tick,30000);
+// ---- tachometer (0..12 x1000 rpm), arc from 210deg to -30deg ----
+const T=$("#tacho"),cx=150,cy=150,R=118,A0=210,A1=-30;
+const ang=v=>(A0+(A1-A0)*v)*Math.PI/180,pt=(v,r)=>[cx+Math.cos(ang(v))*r,cy-Math.sin(ang(v))*r];
+let s=`<path d="M${pt(0,R)} A${R} ${R} 0 1 1 ${pt(1,R)}" fill="none" stroke="#2c2f36" stroke-width="14"/>`;
+s+=`<path d="M${pt(10/12,R)} A${R} ${R} 0 0 1 ${pt(1,R)}" fill="none" stroke="#ff3131" stroke-width="14"/>`;
+for(let i=0;i<=60;i++){const v=i/60,big=i%5===0;const [x1,y1]=pt(v,R-(big?22:14)),[x2,y2]=pt(v,R-8);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${v>10/12?"#ff3131":"#f2f2f0"}" stroke-width="${big?3:1.2}"/>`;
+ if(big){const [tx,ty]=pt(v,R-38);s+=`<text x="${tx}" y="${ty+5}" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="15" fill="#f2f2f0">${i/5}</text>`}}
+s+=`<text x="150" y="196" text-anchor="middle" font-family="Chakra Petch" font-size="10" letter-spacing="2" fill="#9a9ea8">×1000 R/MIN</text>`;
+s+=`<g id="nd"><line x1="150" y1="150" x2="${150+R-20}" y2="150" stroke="#ffae00" stroke-width="4" stroke-linecap="round"/></g><circle cx="150" cy="150" r="11" fill="#2c2f36" stroke="#ffae00" stroke-width="2"/>`;
+T.innerHTML=s;const nd=$("#nd");
+const setRpm=v=>{nd.setAttribute("transform",`rotate(${-(A0+(A1-A0)*v)} 150 150)`)};
+let rpm=0,target=.08;setRpm(0);
+function sweep(){if(reduce){rpm=.08;setRpm(rpm);return}const seq=[[1,520],[.08,900]];let t0=performance.now(),from=rpm,i=0;
+ (function f(now){const [to,d]=seq[i];const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);rpm=from+(to-from)*e;setRpm(rpm);if(k<1)requestAnimationFrame(f);else if(++i<seq.length){t0=now;from=rpm;requestAnimationFrame(f)}else idle()})(t0)}
+let idling=false;function idle(){if(idling||reduce)return;idling=true;(function f(now){setRpm(.08+.012*Math.sin(now/90));requestAnimationFrame(f)})(performance.now())}
+setTimeout(sweep,500);$("#ignite").addEventListener("click",()=>{idling=false;sweep()});
+// ---- HUD speedo driven by scroll ----
+const H=$("#hudsvg");let hs="";
+for(let i=0;i<=20;i++){const a=(225-270*i/20)*Math.PI/180,r1=i%5?54:48;hs+=`<line x1="${64+Math.cos(a)*r1}" y1="${64-Math.sin(a)*r1}" x2="${64+Math.cos(a)*58}" y2="${64-Math.sin(a)*58}" stroke="${i>16?"#ff3131":"#9a9ea8"}" stroke-width="${i%5?1:2}"/>`}
+hs+=`<line id="hn" x1="64" y1="64" x2="64" y2="14" stroke="#ffae00" stroke-width="3" stroke-linecap="round"/><circle cx="64" cy="64" r="5" fill="#ffae00"/>`;H.innerHTML=hs;
+const hn=$("#hn");let last=scrollY,lastT=performance.now(),spd=0;
+function hud(now){const dy=Math.abs(scrollY-last),dt=Math.max(16,now-lastT);last=scrollY;lastT=now;spd+=(Math.min(200,dy/dt*120)-spd)*.08;
+ const prog=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);const v=Math.max(spd,prog*60);
+ hn.setAttribute("transform",`rotate(${-135+270*Math.min(v,200)/200} 64 64)`);$("#kmh").textContent=Math.round(v);
+ if(!reduce)requestAnimationFrame(hud)}
+requestAnimationFrame(hud);if(reduce)addEventListener("scroll",()=>hud(performance.now()),{passive:true});
+const gear=$("#gear");const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)gear.textContent=e.target.dataset.gear}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("[data-gear]").forEach(el=>sio.observe(el));
+// ---- skill gauges ----
+$("#gg").innerHTML=skills.map(c=>{const core=c.items.filter(s=>(s.level||"core")==="core").length,v=core/Math.max(1,c.items.length);
+ let g=`<svg viewBox="0 0 140 100" aria-hidden="true"><path d="M20 80 A50 50 0 1 1 120 80" fill="none" stroke="#2c2f36" stroke-width="10" stroke-linecap="round"/>
+ <path d="M20 80 A50 50 0 1 1 120 80" fill="none" stroke="#ffae00" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.round(v*100)} 100"/>
+ <g class="needle" data-v="${v}" style="transform:rotate(-90deg)"><line x1="70" y1="80" x2="70" y2="42" stroke="#f2f2f0" stroke-width="3" stroke-linecap="round"/></g><circle cx="70" cy="80" r="6" fill="#ff3131"/></svg><div class="pct">${Math.round(v*100)}% core</div>`;
+ return `<div class="plate gauge">${g}<h3>${esc(c.category)}</h3><p>${esc(c.description||"")}</p><ul>${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`}).join("");
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const n=e.target.querySelector(".needle");n.style.transform=`rotate(${-90+180*(+n.dataset.v)}deg)`;nio.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll(".gauge").forEach(g=>nio.observe(g));
+setTimeout(()=>document.querySelectorAll(".needle").forEach(n=>n.style.transform=`rotate(${-90+180*(+n.dataset.v)}deg)`),reduce?0:900);
+// ---- laps ----
+$("#laplist").innerHTML=projects.map((p,i)=>{const l=p.links||{};return `<article class="plate lap${p.featured?" feat":""}"><div class="no">${String(i+1).padStart(2,"0")}</div>
+ <div><span class="kick">${esc(p.category)}${p.featured?" · Pole position":""}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${p.featured&&p.highlights?`<ul class="h">${p.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
+ <div class="stk">${(p.stack||[]).map(esc).join(" · ")}</div><div class="go">${l.repo?`<a href="${esc(l.repo)}"${ext(l.repo)}>Code</a>`:""}${l.demo?`<a href="${esc(l.demo)}"${ext(l.demo)}>Live demo ↗</a>`:""}</div></div>
+ <div class="rt">${p.metric?`<strong>${esc(p.metric.value)}</strong><span>${esc(p.metric.label)}</span>`:`<strong style="color:var(--muted)">—</strong><span>learning lap</span>`}</div></article>`}).join("");
+// ---- trip ----
+$("#legs").innerHTML=(P.journey||[]).map((j,i)=>`<div class="plate leg ${esc(j.status)}"><span class="st"></span><div class="odo">${String((i+1)*1250).padStart(6,"0")}</div><h3>${esc(j.title)}</h3><p>${esc(j.place)}${sem(j)}</p><p>${esc(j.period)}</p></div>`).join("");
+$("#certs").innerHTML=(P.certifications||[]).map(c=>`<a class="plate" href="${esc(c.url)}"${ext(c.url)}><b>${esc(c.title)}</b><span>${esc(c.issuer)} ${esc(c.year.slice(0,4))}</span></a>`).join("");
+$("#aboutTxt").innerHTML=(pr.about||[]).map(p=>`<p>${esc(p)}</p>`).join("");
+$("#ints").innerHTML=(pr.interests||[]).map(i=>`<div class="plate"><b>${esc(i.title)}</b><span>${esc(i.text)}</span></div>`).join("");
+$("#avail").textContent=pr.availability||"";
+$("#social").innerHTML=(pr.social||[]).map((s,i)=>`<a class="btn${i?" o":""}" href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
+})();
+</script>
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../bento/index.html" title="Bento">1</a><a href="../road/index.html" title="Open Road">2</a><a href="../swiss/index.html" title="Swiss">3</a><a href="../galaxy/index.html" title="Galaxy">4</a><a href="../neural/index.html" title="Neural Playground">5</a><a href="../cockpit/index.html" aria-current="page" title="Moto Cockpit">6</a><a href="../aurora/index.html" title="Aurora">7</a><a href="../tracker/index.html" title="Experiment Tracker">8</a></span><span class="pp-name">Moto Cockpit</span></nav>
+<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
+.pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
+.pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
+.pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
+.pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
+@media (max-width:560px){.pp-name{display:none}.pp-switch{gap:6px;padding-left:10px}.pp-nums a{width:25px;height:25px}}</style>
+</body>
+</html>

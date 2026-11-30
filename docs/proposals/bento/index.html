@@ -40,6 +40,7 @@ a{color:inherit}
 .hero .label{color:#9ba6d6}
 .hero h1{font:800 clamp(34px,4.6vw,58px)/1.02 var(--display);margin:0;letter-spacing:-.02em;text-wrap:balance}
 .hero h1 span{color:var(--sun)}
+.hero .edu{font-size:13px;color:var(--sun);margin-top:8px;font-weight:600}
 .hero p{max-width:46ch;color:#c4cbe8;margin:12px 0 0}
 .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:99px;font-size:12.5px}
 .pill b{width:8px;height:8px;border-radius:50%;background:#5cf08a;box-shadow:0 0 0 4px rgba(92,240,138,.18)}
@@ -110,7 +111,7 @@ a{color:inherit}
   <section class="tile hero w2 h2" aria-label="Intro">
     <canvas id="net" aria-hidden="true"></canvas>
     <div><span class="pill"><b></b><span id="avail"></span></span></div>
-    <div><p class="label" id="roleLbl"></p><h1 id="h1"></h1><p id="intro"></p>
+    <div><p class="label" id="roleLbl"></p><h1 id="h1"></h1><p id="intro"></p><p class="edu" id="edu"></p>
       <div class="cta"><a class="btn" href="#work">See projects</a><a class="btn ghost" href="#contact">Get in touch</a></div></div>
   </section>
   <section class="tile stat blue"><p class="label">Shipped</p><div class="big" id="sProj">0</div><p>end-to-end projects</p></section>
@@ -129,7 +130,7 @@ a{color:inherit}
   <section class="tile certs h2"><p class="label">Certifications</p><ul id="certs"></ul></section>
   <section class="tile contact w4" id="contact"><p class="label">Contact</p><h2 id="tag"></h2><div class="links" id="social"></div></section>
 </main>
-<p class="foot">Proposal 3 / 5 · Bento</p>
+<p class="foot">Bento</p>
 <script src="../../data/profile.js"></script>
 <script src="../../data/skills.js"></script>
 <script src="../../data/projects.js"></script>
@@ -143,6 +144,9 @@ const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
 const projects=P.projects||[],skills=P.skills||[];
 $("#ini").textContent=pr.initials||"";$("#short").textContent=pr.shortName||"";
 $("#avail").textContent=pr.availability||"";
+const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
+const sem=j=>j.semester?" · "+esc(j.semester):"";
+$("#edu").textContent=eduTxt;
 $("#roleLbl").textContent=[pr.level,pr.role].filter(Boolean).join(" · ");
 const t=pr.tagline||"",cut=t.lastIndexOf(",");
 $("#h1").innerHTML=cut>0?esc(t.slice(0,cut+1))+" <span>"+esc(t.slice(cut+1).trim())+"</span>":esc(t);
@@ -154,7 +158,7 @@ $("#loc").textContent=(pr.location||"")+" · UTC−5";$("#locLbl").textContent="
 const tick=()=>{try{$("#clock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:pr.timezone||"America/Bogota",hour:"2-digit",minute:"2-digit"})}catch(e){}};tick();setInterval(tick,30000);
 const ab=pr.about||[];$("#aboutTxt").innerHTML=ab.map(p=>`<p>${esc(p)}</p>`).join("");
 const st={done:"done",now:"now-s",next:""};
-$("#path").innerHTML=(P.journey||[]).map(j=>`<li class="${st[j.status]||""}"><div><strong>${esc(j.title)}</strong><span>${esc(j.place)} · ${esc(j.period)}</span></div></li>`).join("");
+$("#path").innerHTML=(P.journey||[]).map(j=>`<li class="${st[j.status]||""}"><div><strong>${esc(j.title)}</strong><span>${esc(j.place)}${sem(j)} · ${esc(j.period)}</span></div></li>`).join("");
 const farm=(pr.interests||[]).find(i=>i.icon==="farm"),moto=(pr.interests||[]).find(i=>i.icon==="moto");
 if(farm)$("#farmTxt").innerHTML=`<h3>${esc(farm.title)}</h3><p>${esc(farm.text)}</p>`;
 if(moto)document.querySelector(".moto").insertAdjacentHTML("beforeend",`<div class="int"><h3>${esc(moto.title)}</h3><p>${esc(moto.text)}</p></div>`);
@@ -193,12 +197,12 @@ function frame(t){g.clearRect(0,0,W,H);for(let l=0;l<nodes.length-1;l++)for(cons
 requestAnimationFrame(frame);
 })();
 </script>
-<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All proposals</a><span class="pp-nums"><a href="../terminal/index.html" title="Terminal">1</a><a href="../paper/index.html" title="Paper">2</a><a href="../bento/index.html" aria-current="page" title="Bento">3</a><a href="../road/index.html" title="Open Road">4</a><a href="../swiss/index.html" title="Swiss">5</a></span><span class="pp-name">3/5 · Bento</span></nav>
-<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 24px)}
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../bento/index.html" aria-current="page" title="Bento">1</a><a href="../road/index.html" title="Open Road">2</a><a href="../swiss/index.html" title="Swiss">3</a><a href="../galaxy/index.html" title="Galaxy">4</a><a href="../neural/index.html" title="Neural Playground">5</a><a href="../cockpit/index.html" title="Moto Cockpit">6</a><a href="../aurora/index.html" title="Aurora">7</a><a href="../tracker/index.html" title="Experiment Tracker">8</a></span><span class="pp-name">Bento</span></nav>
+<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
 .pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
-.pp-nums{display:flex;gap:4px}.pp-nums a{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
+.pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
 .pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
 .pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
-@media (max-width:520px){.pp-name{display:none}.pp-switch{gap:6px}}</style>
+@media (max-width:560px){.pp-name{display:none}.pp-switch{gap:6px;padding-left:10px}.pp-nums a{width:25px;height:25px}}</style>
 </body>
 </html>

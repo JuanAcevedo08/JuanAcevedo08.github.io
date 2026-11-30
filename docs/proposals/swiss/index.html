@@ -95,7 +95,7 @@ footer .r{grid-column:9/-1;text-align:right;align-self:end}
 <body>
 <header class="g"><span class="b" id="b"></span><nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="#contact">Contact</a></nav><span class="r lbl" id="clock"></span></header>
 <div class="g hero">
-  <div class="idx lbl"><span id="role"></span><span id="loc"></span><span>Portfolio · Index</span></div>
+  <div class="idx lbl"><span id="role"></span><span id="edu"></span><span id="loc"></span><span>Portfolio · Index</span></div>
   <h1 id="name"></h1>
   <div class="curve"><svg id="gd" viewBox="0 0 700 260" role="img" aria-label="Gradient descent curve"></svg><div class="lbl" style="margin-top:6px">Fig. — gradient descent toward a minimum. Every red step is a project.</div></div>
   <div class="txt"><p class="tag" id="tag"></p><p class="intro" id="intro"></p><span class="status" id="avail"></span></div>
@@ -104,7 +104,7 @@ footer .r{grid-column:9/-1;text-align:right;align-self:end}
 <section id="work"><div class="g"><div class="sh"><span class="lbl">02</span><h2>Selected work</h2><p class="lbl" style="margin-top:14px" id="wcount"></p></div><div class="sb"><div class="list" id="list"></div></div></div></section>
 <section id="skills"><div class="g"><div class="sh"><span class="lbl">03</span><h2>Skills</h2><p class="lbl" style="margin-top:14px">° in training</p></div><div class="sb"><div class="sk" id="sk"></div></div></div></section>
 <section id="path"><div class="g"><div class="sh"><span class="lbl">04</span><h2>Path</h2></div><div class="sb"><div class="tl" id="tl"></div><div class="certs" id="certs"></div></div></div></section>
-<footer id="contact"><div class="g"><p class="big">Let's talk.</p><div class="soc" id="soc"></div><div class="r lbl">Proposal 5 / 5 · Swiss</div></div></footer>
+<footer id="contact"><div class="g"><p class="big">Let's talk.</p><div class="soc" id="soc"></div><div class="r lbl">Swiss</div></div></footer>
 <script src="../../data/profile.js"></script>
 <script src="../../data/skills.js"></script>
 <script src="../../data/projects.js"></script>
@@ -118,6 +118,9 @@ const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':"";
 const projects=P.projects||[],skills=P.skills||[];
 $("#b").textContent=pr.shortName||"";
 $("#role").textContent=[pr.level,pr.role].filter(Boolean).join(" ");
+const eduTxt=[pr.degree,pr.college?"College: "+pr.college:"",pr.semester].filter(Boolean).join(" · ");
+const sem=j=>j.semester?" · "+esc(j.semester):"";
+$("#edu").textContent=eduTxt;
 $("#loc").textContent=pr.location||"";
 const w=(pr.shortName||pr.name||"").split(" ");
 $("#name").innerHTML=w.map(x=>`<span>${esc(x)}</span>`).join("");
@@ -131,7 +134,7 @@ $("#list").innerHTML=projects.map((p,i)=>{const l=p.links||{};return `<details${
  <div class="go">${l.repo?`<a href="${esc(l.repo)}"${ext(l.repo)}>Code ↗</a>`:""}${l.demo?`<a href="${esc(l.demo)}"${ext(l.demo)}>Live demo ↗</a>`:""}</div></div>
  <div class="side">${p.metric?`<div style="color:var(--ink);font-size:15px">${esc(p.metric.value)} — ${esc(p.metric.label)}</div>`:""}${(p.stack||[]).map(esc).join("<br>")}</div></div></details>`}).join("");
 $("#sk").innerHTML=skills.map(c=>`<div><h3>${esc(c.category)}</h3><p>${esc(c.description||"")}</p><ul>${c.items.map(s=>`<li class="${esc(s.level||"core")}">${esc(s.name)}</li>`).join("")}</ul></div>`).join("");
-$("#tl").innerHTML=(P.journey||[]).map(j=>`<div class="${esc(j.status)}"><span class="lbl">${esc(j.period)}</span><b>${esc(j.title)}</b><span>${esc(j.place)}</span></div>`).join("");
+$("#tl").innerHTML=(P.journey||[]).map(j=>`<div class="${esc(j.status)}"><span class="lbl">${esc(j.period)}</span><b>${esc(j.title)}</b><span>${esc(j.place)}${sem(j)}</span></div>`).join("");
 $("#certs").innerHTML=(P.certifications||[]).map(c=>`<a href="${esc(c.url)}"${ext(c.url)}><span>${esc(c.title)}</span><span class="lbl">${esc(c.issuer)} ${esc(c.year.slice(0,4))}</span></a>`).join("");
 $("#soc").innerHTML=(pr.social||[]).map(s=>`<a href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
 // gradient descent SVG
@@ -149,12 +152,12 @@ ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?9:5}" 
 requestAnimationFrame(()=>svg.querySelectorAll(".st").forEach(c=>c.style.opacity=1));
 })();
 </script>
-<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All proposals</a><span class="pp-nums"><a href="../terminal/index.html" title="Terminal">1</a><a href="../paper/index.html" title="Paper">2</a><a href="../bento/index.html" title="Bento">3</a><a href="../road/index.html" title="Open Road">4</a><a href="../swiss/index.html" aria-current="page" title="Swiss">5</a></span><span class="pp-name">5/5 · Swiss</span></nav>
-<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 24px)}
+<nav class="pp-switch" aria-label="Proposals"><a class="pp-all" href="../index.html">← All</a><span class="pp-nums"><a href="../bento/index.html" title="Bento">1</a><a href="../road/index.html" title="Open Road">2</a><a href="../swiss/index.html" aria-current="page" title="Swiss">3</a><a href="../galaxy/index.html" title="Galaxy">4</a><a href="../neural/index.html" title="Neural Playground">5</a><a href="../cockpit/index.html" title="Moto Cockpit">6</a><a href="../aurora/index.html" title="Aurora">7</a><a href="../tracker/index.html" title="Experiment Tracker">8</a></span><span class="pp-name">Swiss</span></nav>
+<style>.pp-switch{position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(17,19,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 16px)}
 .pp-switch a{color:#fff;text-decoration:none;border:0}.pp-all:hover{text-decoration:underline}
-.pp-nums{display:flex;gap:4px}.pp-nums a{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
+.pp-nums{display:flex;gap:3px}.pp-nums a{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}
 .pp-nums a:hover{background:rgba(255,255,255,.25)}.pp-nums a[aria-current]{background:#fff;color:#111}
 .pp-switch a:focus-visible{outline:2px solid #7b96ff;outline-offset:2px}.pp-name{opacity:.7;font-weight:500;padding-right:6px}
-@media (max-width:520px){.pp-name{display:none}.pp-switch{gap:6px}}</style>
+@media (max-width:560px){.pp-name{display:none}.pp-switch{gap:6px;padding-left:10px}.pp-nums a{width:25px;height:25px}}</style>
 </body>
 </html>
